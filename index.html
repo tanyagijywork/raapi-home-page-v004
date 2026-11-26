@@ -696,6 +696,10 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .labs-side { grid-column: 1 / span 6; margin-top: var(--space-item); }   /* heading, subline and CTA stacked on the left; right side left empty */
 .labs-text { margin: 0; color: #ffffff; max-width: 520px; }
 .labs .rb { margin-top: var(--space-item); }
+.labs { position: relative; overflow: hidden; }
+.labs-img {                                       /* team cutout on the right, standing on the bottom edge of the box */
+  position: absolute; right: 0; bottom: 0; height: calc(100% - 32px); width: auto; max-width: 50%; object-fit: contain; object-position: right bottom;
+}
 
 /* ---------- Building the next (news) ---------- */
 .news h2 { margin: 0; }
@@ -856,6 +860,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   .trust-image { aspect-ratio: 4 / 3; }
   .trust-stats { gap: 56px; }
   .labs { padding: 64px 48px; }
+  .labs-img { position: static; grid-column: 1 / -1; width: 100%; max-width: 560px; height: auto; justify-self: end; margin: var(--space-group) -48px -64px 0; }
   .labs-title, .labs-side { grid-column: 1 / -1; }
   .labs-side { margin-top: var(--space-item); }
   .news-grid { grid-template-columns: 1fr; row-gap: var(--space-group); }
@@ -893,6 +898,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   .serve-card::before { background: linear-gradient(180deg, rgba(241, 238, 252, .1) 0%, rgba(241, 238, 252, .92) 35%); }
   .serve-card .rb { white-space: normal; }
   .labs { padding: 48px 20px; }
+  .labs-img { margin: var(--space-group) -20px -48px 0; }
   .labs-title { hyphens: manual; -webkit-hyphens: manual; }   /* only "break-throughs" may split, via a soft hyphen */
   .news-side .news-card { grid-template-columns: 1fr; row-gap: var(--space-item); }
   .news-side .news-media { order: -1; }                 /* phones: image above its text */
@@ -1402,6 +1408,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
           <span class="t-link-s-medium">Enter RAAPID Labs</span>
         </a>
       </div>
+      <img class="labs-img" src="img-raapid-labs-506.webp" alt="A team collaborating around a laptop" width="647" height="491" loading="lazy">
     </div>
   </section>
 
