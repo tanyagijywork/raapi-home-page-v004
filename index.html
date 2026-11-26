@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAAPID — Clinical AI for Healthcare Revenue Integrity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   RAAPID TYPOGRAPHY TOKENS — copied unchanged from RAAPID-UI-KIT.html
+   Only these classes may set type on this page.
+   ========================================================= */
+:root {
+  --raapid-font: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+}
+.t-display-l        { font: var(--fw-light)    140px/110px var(--raapid-font); letter-spacing: -0.05em; }
+.t-display-m        { font: var(--fw-light)     96px/96px  var(--raapid-font); letter-spacing: -0.03em; }
+.t-h1-light         { font: var(--fw-light)     64px/64px  var(--raapid-font); letter-spacing: -0.05em; }
+.t-h1-bold          { font: var(--fw-bold)      64px/64px  var(--raapid-font); letter-spacing: -0.05em; }
+.t-h2-light         { font: var(--fw-light)     48px/48px  var(--raapid-font); letter-spacing: -0.05em; }
+.t-h2-regular       { font: var(--fw-regular)   48px/48px  var(--raapid-font); letter-spacing: -0.05em; }
+.t-h2-bold          { font: var(--fw-bold)      48px/48px  var(--raapid-font); letter-spacing: -0.05em; }
+.t-h3-semibold      { font: var(--fw-semibold)  36px/36px  var(--raapid-font); letter-spacing: -0.03em; }
+.t-h3-light         { font: var(--fw-light)     36px/36px  var(--raapid-font); letter-spacing: -0.03em; }
+.t-h4-bold-upper    { font: var(--fw-bold)      32px/32px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
+.t-body-l-light     { font: var(--fw-light)     24px/34px  var(--raapid-font); letter-spacing: -0.03em; }
+.t-body-l-regular   { font: var(--fw-regular)   24px/34px  var(--raapid-font); letter-spacing: 0; }
+.t-body-l-bold      { font: var(--fw-bold)      24px/34px  var(--raapid-font); letter-spacing: 0; }
+.t-body-l-bold-upper{ font: var(--fw-bold)      24px/34px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
+.t-body-m-bold      { font: var(--fw-bold)      20px/28px  var(--raapid-font); letter-spacing: 0; }
+.t-body-s-regular   { font: var(--fw-regular)   18px/28px  var(--raapid-font); letter-spacing: 0; }
+.t-body-s-bold      { font: var(--fw-bold)      18px/28px  var(--raapid-font); letter-spacing: 0; }
+.t-body-xs-regular  { font: var(--fw-regular)   16px/20px  var(--raapid-font); letter-spacing: 0; }
+.t-link-s-regular   { font: var(--fw-regular)   18px/23px  var(--raapid-font); letter-spacing: 0; }
+.t-link-s-medium    { font: var(--fw-medium)    18px/23px  var(--raapid-font); letter-spacing: 0; }
+.t-link-s-bold      { font: var(--fw-bold)      18px/23px  var(--raapid-font); letter-spacing: 0; }
+.t-link-xs-medium   { font: var(--fw-medium)    16px/21px  var(--raapid-font); letter-spacing: 0; }
+.t-link-xs-bold-upper{ font: var(--fw-bold)     16px/21px  var(--raapid-font); letter-spacing: 0.02em; text-transform: uppercase; }
+.t-eyebrow          { font: var(--fw-regular)   14px/20px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
+
+/* =========================================================
+   PAGE LAYOUT (no font rules below this line)
+   ========================================================= */
+:root {
+  --ink: #111111;
+  --ink-2: #555555;
+  --ink-3: #6b6b6b;
+  --rule: #d9d9d9;
+  --btn: #151515;
+  --placeholder: #d9d9d9;
+  --placeholder-2: #ececec;
+  --page-x: 80px;        /* page side margin: 80 / 48 / 32 / 16 by breakpoint */
+  /* Spacing system: every value is a multiple of 4 */
+  --section-y: 64px;     /* top & bottom padding of every section (128px between sections) */
+  --head-gap: 64px;      /* section heading group -> section content */
+  /* Proximity scale: related things sit closer than unrelated things */
+  --space-pair: 8px;     /* inside a pair: label <-> value, title <-> its sub-line */
+  --space-close: 16px;   /* tightly related lines: heading -> its paragraph, list items */
+  --space-item: 24px;    /* items within one group: eyebrow -> heading, text -> its link */
+  --space-group: 48px;   /* between groups inside a section */
+  --grid-gap: 32px;      /* gap between columns / cards */
+  --max: 1700px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; color: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, p { margin: 0; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--page-x); }
+
+/* Grey placeholder for images & icons — replace with real assets later */
+.ph { display: inline-block; flex: none; background: var(--placeholder); border-radius: 0; }
+.ph-light { background: var(--placeholder-2); }
+
+/* ---------- Header ---------- */
+/* Row 1: utility links (right) · Row 2: logo · primary menu · search + demo */
+.header-top {
+  display: flex; align-items: center; justify-content: flex-end;
+  height: 48px; border-bottom: 1px solid var(--rule);
+}
+.brand { display: block; flex: none; }
+.logo { display: block; height: 57px; width: auto; }   /* 44px + 30% */
+.utility { display: flex; align-items: center; gap: 40px; }
+.header-actions { display: flex; align-items: center; gap: 24px; flex: none; }
+.icon-search { display: block; width: 24px; height: 24px; }   /* sits in the utility row, sized to the 18px links */
+.search-link { color: var(--raapid-violet); }   /* nav icons in RAAPID violet */
+
+/* =========================================================
+   RAAPID BUTTONS — copied from RAAPID-UI-KIT.html (Buttons tab); label uses .t-link-s-medium
+   Logic: the primary is a solid RAAPID violet fill. Where the surface is
+   already violet, the primary flips to white. Hover always deepens toward
+   navy (or lifts to white on navy). Secondary = outline, Text link = text,
+   both in the surface's accent colour.
+   ========================================================= */
+:root { --raapid-violet: #5553d6; --raapid-navy: #21154a; }
+.rb-white  { --surface-bg: #ffffff; --rb-ring: var(--raapid-navy);
+             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: #ffffff; --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: #ffffff;
+             --rb-sec-fg: var(--raapid-violet); --rb-sec-bd: var(--raapid-violet); --rb-sec-bg-h: var(--raapid-violet); --rb-sec-fg-h: #ffffff;
+             --rb-link-fg: var(--raapid-violet); }
+.rb-violet { --surface-bg: var(--raapid-violet); --rb-ring: #ffffff;
+             --rb-pri-bg: #ffffff; --rb-pri-fg: var(--raapid-navy); --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: #ffffff;
+             --rb-sec-fg: #ffffff; --rb-sec-bd: #ffffff; --rb-sec-bg-h: #ffffff; --rb-sec-fg-h: var(--raapid-navy);
+             --rb-link-fg: #ffffff; }
+.rb-navy   { --surface-bg: var(--raapid-navy); --rb-ring: #ffffff;
+             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: #ffffff; --rb-pri-bg-h: #ffffff; --rb-pri-fg-h: var(--raapid-navy);
+             --rb-sec-fg: #ffffff; --rb-sec-bd: #ffffff; --rb-sec-bg-h: #ffffff; --rb-sec-fg-h: var(--raapid-navy);
+             --rb-link-fg: #ffffff; }
+
+.rb {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 20px 28px 20px 24px; border: 1px solid transparent; border-radius: 0;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.rb svg { width: 24px; height: 24px; flex: none; }
+.rb .rb-arrow { width: 15px; height: 13px; transition: transform .15s ease; }
+
+.rb-primary   { background: var(--rb-pri-bg); color: var(--rb-pri-fg); }
+
+/* CTA icon: the four corner strokes move radially inwards on hover */
+.rb-cta path { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.rb:hover .rb-cta .cta-tl, .rb.is-hover .rb-cta .cta-tl { transform: translate(3px, 3px); }
+.rb:hover .rb-cta .cta-tr, .rb.is-hover .rb-cta .cta-tr { transform: translate(-3px, 3px); }
+.rb:hover .rb-cta .cta-bl, .rb.is-hover .rb-cta .cta-bl { transform: translate(3px, -3px); }
+.rb:hover .rb-cta .cta-br, .rb.is-hover .rb-cta .cta-br { transform: translate(-3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .rb-cta path { transition: none; } }
+.rb-primary:hover, .rb-primary.is-hover { background: var(--rb-pri-bg-h); color: var(--rb-pri-fg-h); }
+
+.rb-secondary { background: transparent; color: var(--rb-sec-fg); border-color: var(--rb-sec-bd); padding: 20px 24px; }
+.rb-secondary:hover, .rb-secondary.is-hover { background: var(--rb-sec-bg-h); color: var(--rb-sec-fg-h); }
+
+.rb-link { background: none; color: var(--rb-link-fg); padding: 0; gap: 12px; border: 0; }
+.rb-link:hover .rb-arrow, .rb-link.is-hover .rb-arrow { transform: translateX(4px); }
+.rb-link:hover span, .rb-link.is-hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+.rb-compact { padding: 12px 16px; gap: 8px; }
+.rb-compact svg { width: 20px; height: 20px; }
+
+.rb:focus-visible { outline: 2px solid var(--rb-ring); outline-offset: 4px; }   /* keyboard accessibility */
+
+.header-nav {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav actions";
+  align-items: center; column-gap: 28px; height: 80px;
+}
+.brand { grid-area: brand; } .primary-nav { grid-area: nav; } .header-actions { grid-area: actions; }
+.primary-nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; justify-self: center; }   /* even space either side of the menu */
+.primary-nav::-webkit-scrollbar { display: none; }
+.primary-nav a, .utility a { white-space: nowrap; }
+.primary-nav a:hover, .utility a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Primary menu (dropdown panels) ---------- */
+/* Menu: hides while scrolling down, slides back in (as frosted glass) as soon as the user scrolls up.
+   At the very top of the page it sits normally on solid white. */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid transparent;
+  transform: translateY(0);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-glass {
+  background: rgba(255, 255, 255, .68);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+          backdrop-filter: blur(18px) saturate(180%);
+  border-bottom-color: rgba(255, 255, 255, .5);
+  box-shadow: 0 8px 32px -16px rgba(33, 21, 74, .25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.is-glass { background: rgba(255, 255, 255, .96); }   /* fallback where blur isn't supported */
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: background-color .3s ease; } }
+[id] { scroll-margin-top: 32px; }   /* menu hides when jumping down, so anchors only need a small gap */
+.header-nav { position: relative; }               /* panels position against the full nav row */
+.nav-item { position: static; }
+.nav-trigger {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: none; border: 0; padding: 0; margin: 0; color: var(--ink); cursor: pointer;
+  white-space: nowrap; height: 80px; position: relative;
+}
+.nav-trigger::after {                            /* active underline */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--raapid-violet); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+}
+.nav-trigger:hover::after, .nav-trigger[aria-expanded="true"]::after { transform: scaleX(1); }
+.primary-nav a.nav-trigger:hover { text-decoration: none; }
+.chev {
+  width: 7px; height: 7px; border-right: 1.5px solid var(--raapid-violet); border-bottom: 1.5px solid var(--raapid-violet);
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+}
+.nav-trigger[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
+
+.mega {
+  position: absolute; left: 0; right: 0; top: 100%;
+  display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 40px;
+  padding: 40px; background: #ffffff;
+  border: 1px solid var(--rule); border-top: 1px solid var(--ink);
+  box-shadow: 0 24px 48px -24px rgba(17, 17, 17, .18);
+}
+.mega[hidden] { display: none; }
+.mega p { margin: 0; }
+.mega-title { color: var(--footer-accent); }
+.mega-desc { margin-top: 16px; color: var(--ink-3); max-width: 320px; }
+.mega-label { color: var(--ink-3); padding-bottom: 16px; margin-bottom: 8px !important; border-bottom: 1px solid var(--rule); }
+.mega ul { list-style: none; margin: 0; padding: 0; }
+.mega-link { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; color: var(--ink); }
+.primary-nav .mega a { white-space: normal; }
+.mega-link > span:not(.mega-icon) { flex: 1; min-width: 0; }
+.mega-icon { display: block; flex: none; width: 44px; height: 44px; object-fit: contain; }   /* Figma: Menu-Icons-1606 */
+.mega-link-title { display: inline-flex; align-items: center; gap: 8px; }
+.mega-link-title img, .mega-link-row > img:not(.mega-icon) { width: 13px; height: auto; flex: none; transition: transform .15s ease; }
+.mega-link:hover .mega-link-title img, .mega-link-row:hover > img { transform: translateX(4px); }
+.mega-link:hover .mega-link-title { text-decoration: underline; text-underline-offset: 4px; }
+.mega-link-desc { display: block; margin-top: 4px; color: var(--ink-3); }
+
+/* About: intro column like the other menus; the five pages fill the remaining three columns (3 + 2) */
+.mega-about-list { grid-column: 2 / -1; }
+.mega-about-list ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: 1px solid var(--rule); }
+.mega-about-list li { border-bottom: 1px solid var(--rule); }
+.mega-link-row { align-items: center; }
+.mega-link-row .mega-link-title { flex: 1; }
+
+/* ---------- Heading emphasis colour ---------- */
+:root { --brand-navy: #21154a; }   /* RAAPID logo navy */
+h1, h2, h3 { color: var(--brand-navy); }   /* all headings (light and bold words) */
+.labs h2, .labs h2 .t-h2-bold { color: #ffffff; }   /* Labs heading stays white on the violet band */
+
+/* ---------- Section rhythm (applies to every section) ---------- */
+main > section.container { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+main > section.container:first-child {            /* menu → eyebrow: 40% less than the old 2 × section-y (128 → 76 on desktop) */
+  padding-top: calc(var(--section-y) * 1.2);
+  padding-top: round(nearest, calc(var(--section-y) * 1.2), 4px);   /* snap to the 4px grid where supported */
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: 64px;    /* the wide banner is shorter than the copy, so the eyebrow stays at the top */
+}
+.eyebrow { display: flex; align-items: center; gap: 28px; color: var(--ink-3); margin-bottom: var(--space-item); }
+.eyebrow .icon-pentagon { display: block; width: 10px; height: auto; flex: none; }
+.hero h1 { max-width: 760px; }
+.hero h1 .t-h1-bold { display: block; }
+
+/* Headings: text animation (Figma: In · each Line · Position from bottom 20px + Opacity · spring) — softened to bounce 0.1, 1200ms */
+:root {
+  --spring-soft: cubic-bezier(.22, 1, .36, 1);      /* fallback where linear() isn't supported */
+  --spring-soft: linear(0, 0.0164, 0.0586, 0.1176, 0.1868, 0.261, 0.3365, 0.4106, 0.4813, 0.5474, 0.6083, 0.6636, 0.7131, 0.7571, 0.7958, 0.8295, 0.8587, 0.8837, 0.9051, 0.9231, 0.9383, 0.9509, 0.9614, 0.97, 0.977, 0.9827, 0.9873, 0.9909, 0.9938, 0.996, 0.9977, 0.9989, 0.9999, 1.0005, 1.001, 1.0013, 1.0014, 1.0015, 1.0015, 1.0015, 1);
+}
+.js .split-head:not(.is-split) { opacity: 0; }     /* hidden only until the lines are prepared (no flash) */
+.split-head .ln { display: block; }
+.split-head .ln-in { display: block; animation: line-in var(--ln-dur, 714ms) var(--spring-soft) var(--ln-delay, 0ms) both; }
+.split-head .w { display: inline !important; }      /* words stay inline while split, even bold spans that are blocks */
+/* Body text reveal: each text block rises 20px and fades in, same soft spring (CTAs, stats, infographic, ticker excluded) */
+.js .rv { opacity: 0; translate: 0 20px; }
+.js .rv.is-in { animation: rv-in 800ms var(--spring-soft) both; }
+@keyframes rv-in { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; translate: none; } .js .rv.is-in { animation: none; } }
+@keyframes line-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .split-head .ln-in { animation: none; } .js .split-head:not(.is-split) { opacity: 1; } }
+.tagline { margin-top: var(--space-group); }
+.lede { margin-top: var(--space-close); max-width: 760px; color: var(--ink-2); }
+.hero .rb { margin-top: var(--space-group); }
+.hero-visual { display: block; width: 100%; height: auto; aspect-ratio: 2304 / 1856; max-width: 640px; justify-self: end; border-radius: 0; }   /* img-banner-478: diagonal flow, near-white ground */
+.hero-visual {                                   /* soften the left edge, where the platform shadow met the image border */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 10%);
+}
+/* Banner built from 4 layers (one per platform, cut along the empty space between them).
+   Stacked with multiply over white they reproduce the original image exactly; on load they rise in one by one. */
+.hero-layers { position: relative; }
+.hero-layers img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; mix-blend-mode: multiply; }
+.js .hero-layers img { opacity: 0; translate: 0 16px; }
+.hero-layers.is-in img { animation: layer-in 800ms var(--spring-soft) both; }
+.hero-layers.is-in img:nth-child(2) { animation-delay: 350ms; }
+.hero-layers.is-in img:nth-child(3) { animation-delay: 700ms; }
+.hero-layers.is-in img:nth-child(4) { animation-delay: 1050ms; }
+@keyframes layer-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .js .hero-layers img { opacity: 1; translate: none; } .hero-layers.is-in img { animation: none; } }
+@media (min-width: 1101px) {                     /* two-column hero: banner 8% larger (1.2 then −10%), growing from its right edge */
+  .hero-visual { transform: scale(1.08); transform-origin: right center; }
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--section-y);
+}
+.stat-value { padding-bottom: var(--space-item); border-bottom: 1px solid var(--ink); }
+
+/* Stat numbers: RAAPID violet + slot-machine ("jackpot") digit roll when the row scrolls into view */
+.stats .stat-value { color: var(--raapid-violet); }
+.roll { position: relative; display: inline-block; height: 1em; vertical-align: top; clip-path: inset(0 -0.25em); }
+.roll-ghost { visibility: hidden; }                       /* sizes the column to its final digit */
+.roll-strip {
+  position: absolute; left: 0; right: 0; top: 0; text-align: center;
+  display: flex; flex-direction: column;
+  transform: translateY(0);
+  transition: transform 2s cubic-bezier(.16, 1, .3, 1);    /* fast spin, long smooth settle */
+  transition-delay: var(--roll-delay, 0s);
+}
+.roll-strip > span { display: block; height: 1em; }
+.stats.is-rolled .roll-strip { transform: translateY(var(--roll-to)); }
+.roll-suffix {
+  display: inline-block; opacity: 0; transform: translateY(.25em);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: var(--roll-delay, 0s);
+}
+.stats.is-rolled .roll-suffix { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roll-strip, .roll-suffix { transition: none; }
+}
+.stat-label { margin-top: var(--space-close); color: var(--ink-3); transition: color .15s ease; }
+.stat:hover .stat-label { color: var(--ink); }
+
+/* ---------- Recognition ticker ---------- */
+:root {
+  --ticker-from: #24189a;   /* deep indigo (left edge of screenshot) */
+  --ticker-to:   #7c7aff;   /* soft violet (right edge of screenshot) */
+}
+main > section.ticker-wrap { max-width: none; padding-left: 0; padding-right: 0; }   /* edge to edge */
+.ticker {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--ticker-from) 0%, var(--ticker-to) 100%);
+  color: #ffffff;
+}
+.ticker-track {
+  display: flex; width: max-content;
+  animation: ticker-scroll 80s linear infinite;   /* 4 copies, moves 2 per loop: same speed as before */
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-group {
+  display: flex; align-items: center; flex: none;
+  gap: 56px; padding: 24px 28px;
+}
+.ticker-item { white-space: nowrap; }
+.ticker-sep { opacity: .9; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ---------- Client logo strip (after stats) ----------
+   Heading centred in the page grid; logos scroll edge to edge, edges fade out, pauses on hover.
+   Logos are trimmed copies sized by visual weight (equal area), so wide and stacked marks read as equals. */
+main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
+.clients-head { max-width: var(--max); margin: 0 auto; padding: 0 var(--page-x); text-align: center; }
+.clients-title { margin: 0; }
+.logo-marquee {
+  --logo-gap: 96px;
+  display: flex; overflow: hidden; margin-top: var(--space-group);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.logo-track {
+  list-style: none; margin: 0; padding: 0 var(--logo-gap) 0 0;
+  display: flex; align-items: center; gap: var(--logo-gap); flex: none;
+  animation: logo-scroll 45s linear infinite;
+}
+.logo-marquee:hover .logo-track { animation-play-state: paused; }
+.logo-track li { flex: none; }
+.logo-track img { display: block; height: var(--h); width: auto; max-width: none; }
+@keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (max-width: 640px) {
+  .logo-marquee { --logo-gap: 56px; }
+  .logo-track img { height: calc(var(--h) * .72); }
+}
+@media (prefers-reduced-motion: reduce) {      /* no movement: one centred, wrapping row */
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; justify-content: center; }
+  .logo-track { animation: none; flex-wrap: wrap; justify-content: center; flex: 1; padding: 0 var(--page-x); row-gap: 40px; }
+  .logo-track[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- The RAAPID Difference ---------- */
+.difference-title { margin: 0; max-width: 1040px; }
+.pillars {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap);
+  margin-top: var(--head-gap);
+}
+.pillar h3 { margin: var(--space-item) 0 0; }
+.pillar-icon { display: block; width: 199px; height: 164px; object-fit: contain; object-position: left center; }   /* transparent 3D illustrations */
+/* Levitating icons: a slow 10px drift; the ground shadow shrinks + fades as the icon rises. Staggered so they never move in unison. */
+.pillar { position: relative; --ih: 164px; --iw: 174px; --float-delay: 0s; }
+.pillar:nth-child(2) { --iw: 197px; --float-delay: -1.5s; }   /* Guaranteed */
+.pillar:nth-child(3) { --iw: 117px; --float-delay: -3s; }     /* Defensible */
+.pillar-icon { position: relative; z-index: 1; animation: icon-float 4.5s ease-in-out var(--float-delay) infinite alternate; }
+.pillar::before {
+  content: ""; position: absolute; left: calc(var(--iw) * .15); top: calc(var(--ih) - 4px);
+  width: calc(var(--iw) * .7); height: 14px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(33, 21, 74, .22), rgba(33, 21, 74, 0));
+  animation: icon-shadow 4.5s ease-in-out var(--float-delay) infinite alternate;
+}
+@keyframes icon-float  { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes icon-shadow { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.8); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .pillar-icon, .pillar::before { animation: none; } }
+.pillar-text { margin-top: var(--space-close); max-width: 580px; color: var(--ink-3); }
+.difference-note { margin-top: var(--head-gap); padding-top: var(--space-item); border-top: 1px solid var(--rule); color: var(--ink-3); }
+
+/* ---------- How RAAPID Delivers (platform) ---------- */
+.platform-head { text-align: center; max-width: 1040px; margin: 0 auto; }
+.platform-head .eyebrow { justify-content: center; }
+.platform-head h2 { margin: 0; }
+.platform-lede { max-width: 920px; margin: var(--space-item) auto 0; color: var(--ink); }
+
+/* ---------- Platform infographic (Figma: infographic-101) ----------
+   Diagram text uses the diagram's own styles from Figma (not the page tokens).
+   Desktop: 1090 × 720 canvas, positions taken from the Figma frame.
+   Tiles are flat squares drawn in isometric view with matrix(); layers rise in on scroll. */
+.ig {
+  --ig-ink: #1e1e1e; --ig-ink-2: #6e6e6e; --ig-rule: #8c8c8c;
+  --ig-head: var(--brand-navy);                            /* headings + item titles: navy, like the rest of the page */
+  --iso: matrix(0.866025, -0.5, 0.866025, 0.5, 0, 0);       /* top face, edges at ±30° */
+  --iso-r: matrix(0.866025, 0.5, -0.866025, 0.5, 0, 0);     /* ticks + left dot */
+  position: relative; width: 1090px; height: 772px; margin: var(--head-gap) auto 0;
+  color: var(--ig-ink);
+}
+.ig p { margin: 0; }
+.ig-col, .ig-stack, .ig-link, .ig-dot { position: absolute; }
+
+/* Side columns */
+.ig-workflows { left: 1px; top: 0; width: 225px; }
+.ig-intel { left: 866px; top: 2px; width: 224px; }
+.ig-h {
+  margin: 0; padding-bottom: 24px; border-bottom: 2px solid var(--ig-ink);
+  font: 700 32px/23px var(--raapid-font); text-transform: uppercase; color: var(--ig-head); white-space: nowrap;
+}
+.ig-list { list-style: none; margin: 27px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.ig-list li { display: flex; flex-direction: column; gap: 5px; padding-bottom: 10px; border-bottom: 1px solid var(--ig-rule); }
+.ig-list li:last-child { border-bottom: 0; }
+.ig-workflows .ig-list li { width: 217px; }
+.ig-t { font: 700 20px/20px var(--raapid-font); color: var(--ig-head); }
+.ig-s { font: 400 16px/20px var(--raapid-font); color: var(--ig-ink-2); }
+
+/* Enterprise foundation */
+/* Enterprise foundation: each pillar carries its own name on the floor at its foot (iso, like the layer labels).
+   Hovering a pillar shows its details in the caption under the stack; the list below is for small screens + screen readers. */
+.ig-fgrid > div { display: flex; flex-direction: column; gap: 5px; }
+.ig-fgrid > div { position: absolute; width: 225px; }   /* beside their pillars: 2 left, 2 right */
+.ig-fgrid > [data-key="f-integration"] { left: 1px;   top: 510px; }   /* top row */   /* left pillar  */
+.ig-fgrid > [data-key="f-ready"]       { left: 1px;   top: 630px; }   /* bottom row */   /* front pillar */
+.ig-fgrid > [data-key="f-security"]    { left: 866px; top: 510px; }   /* top row */   /* back pillar  */
+.ig-fgrid > [data-key="f-analytics"]   { left: 866px; top: 630px; }   /* bottom row */   /* right pillar */
+.ig-fgrid > [data-key="f-analytics"] .ig-t { white-space: nowrap; }
+.ig .ig-fgrid > [data-key].is-active .ig-t { color: var(--ig-head); }   /* foundation titles stay navy on hover */
+.ig-frule { top: 422px; height: 0; border-top: 2px solid var(--ig-ink); }   /* rules above the foundation points, like the column heading underlines */
+.ig-frule-l { left: 1px; width: 320px; }
+.ig-frule-r { left: 845px; width: 245px; }
+.ig-plabel {
+  position: absolute; transform-origin: 0 0; transform: var(--iso);
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+  font: 700 14px/15px "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--ig-head); transition: color .2s ease;
+}
+.ig-plabel::before {                               /* hotspot: a soft pulsing ring that says "hover me" */
+  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--raapid-violet); box-shadow: 0 0 0 0 rgba(85, 83, 214, .45);
+  animation: ig-pulse 2.4s ease-out infinite;
+}
+.ig-plabel.is-active { color: var(--raapid-violet); }
+.ig-plabel.is-active::before { animation: none; box-shadow: 0 0 0 4px rgba(85, 83, 214, .25); }
+@keyframes ig-pulse { 0% { box-shadow: 0 0 0 0 rgba(85, 83, 214, .45); } 80%, 100% { box-shadow: 0 0 0 8px rgba(85, 83, 214, 0); } }
+@media (prefers-reduced-motion: reduce) { .ig-plabel::before { animation: none; } }
+.ig-cap { position: absolute; left: 285px; width: 522px; top: 748px; text-align: center; }
+.ig-cap-hint { margin: 0; color: var(--ig-ink-2); font: 400 14px/20px var(--raapid-font); text-transform: uppercase; letter-spacing: .02em; }
+.ig-hit { position: absolute; width: 109px; height: 156.8px; pointer-events: none;   /* pillar outline, for hover only */
+  clip-path: polygon(50% 0, 100% 20%, 100% 80%, 50% 100%, 0 80%, 0 20%); }
+.ig-hit-short { height: 125px; clip-path: polygon(50% 0, 100% 25.2%, 100% 74.8%, 50% 100%, 0 74.8%, 0 25.2%); }
+
+/* Connectors + dots (Figma vectors) */
+.ig-link img { position: absolute; left: 0; top: -1px; }
+.ig-link-w  { left: 226px; top: 48px;  width: 109px; height: 93px; }
+.ig-link-i1 { left: 748px; top: 50px;  width: 120px; height: 170px; transform: scaleY(-1); }
+.ig-link-i2 { left: 748px; top: 74px;  width: 86px;  height: 206px; transform: scaleY(-1); }
+.ig-link-i3 { left: 748px; top: 120px; width: 86px;  height: 216px; transform: scaleY(-1); }
+.ig-dot { width: 17.321px; height: 10px; display: grid; place-items: center; }
+.ig-dot img { transform: var(--iso); }
+.ig-dot-l { left: 326px; top: 135px; }
+.ig-dot-l img { transform: var(--iso-r); }
+.ig-dot-1 { left: 741px; top: 215px; }
+.ig-dot-2 { left: 741px; top: 275px; }
+.ig-dot-3 { left: 741px; top: 331px; }
+
+/* The layered stack */
+.ig-stack { left: 285px; top: 0; width: 522px; height: 710px; }   /* infographic-201: pillars reach lower */
+.ig-box { position: absolute; display: grid; place-items: center; }
+.ig-box > * { flex: none; }
+.ig-face { border-radius: 30px; }
+.ig-shadow .ig-face { transform: matrix(0.898, -0.44, 0.898, 0.439, 0, 0);   /* size set per shadow (Figma: infographic-201) */
+  background: rgba(64, 64, 64, .3); filter: blur(15px); }
+.ig-pillars img { display: block; }                    /* four grey pillars (Figma vectors) */
+.ig-core .ig-face { width: 301.338px; height: 301.338px; transform: var(--iso);
+  background: rgba(94, 88, 224, .3); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+  box-shadow: inset 0 -11px 1px 0 rgba(255, 255, 255, .26), inset 0 -8px 0 1px var(--edge, #0700a5), inset 0 7px 4px 2px #373385; }
+.ig-core[data-layer="1"]:not(.ig-label), .ig-core[data-layer="3"]:not(.ig-label) { --edge: #0900d5; }
+.ig-flow .ig-face { width: 150.548px; height: 150.548px; transform: matrix(0.8667, -0.4988, 0.862, 0.4962, 0, 0);
+  background: linear-gradient(252.18deg, rgba(206, 222, 0, .6) 16.76%, rgba(111, 120, 0, .6) 108%);
+  -webkit-backdrop-filter: blur(9.4px); backdrop-filter: blur(9.4px);
+  box-shadow: inset 0 -6px 1px 0 #cede00, inset 0 -7px 1px 0 #f8ffe3, inset 0 4px 3px 2px #687000; }
+.ig-label > span {
+  transform: var(--iso); white-space: nowrap; color: #ffffff; text-transform: uppercase;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; line-height: 15px;
+}
+.ig-core.ig-label > span { font-size: 18px; }
+.ig-flow.ig-label > span { font-size: 15px; }
+.ig-tick img { transform: var(--iso-r); }
+
+/* Top-down entrance: workflow tiles → three intelligence layers → base drop into place, then connectors */
+.ig.ig-anim [data-layer] {
+  opacity: 0; translate: 0 -48px;                          /* start above, settle downwards */
+  transition: opacity .6s ease, translate .8s cubic-bezier(.2, .8, .2, 1);
+  transition-delay: calc((4 - var(--l)) * 160ms);         /* layer 4 (top) first, base last */
+}
+.ig.ig-anim .ig-link, .ig.ig-anim .ig-dot { opacity: 0; transition: opacity .6s ease 1.3s; }
+.ig.ig-anim.is-in [data-layer] { opacity: 1; translate: 0 0; }
+.ig.ig-anim.is-in .ig-link, .ig.ig-anim.is-in .ig-dot { opacity: 1; }
+[data-layer="0"] { --l: 0; } [data-layer="1"] { --l: 1; } [data-layer="2"] { --l: 2; }
+[data-layer="3"] { --l: 3; } [data-layer="4"] { --l: 4; }
+@media (prefers-reduced-motion: reduce) {
+  .ig.ig-anim [data-layer], .ig.ig-anim .ig-link, .ig.ig-anim .ig-dot { opacity: 1; translate: none; transition: none; }
+}
+
+/* Hover a layer → its description opens beside it (desktop with a mouse only; touch / smaller screens show all) */
+@media (min-width: 1190px) and (hover: hover) {
+  .ig-stack .ig-box { pointer-events: none; }
+  .ig-stack .ig-face, .ig-stack .ig-hit, .ig-stack .ig-plabel { pointer-events: auto; cursor: default; }   /* hit area = the shapes, not their bounding boxes */
+  .ig-shadow .ig-face { pointer-events: none; }
+  .ig-s {
+    max-height: 0; margin-top: -5px; opacity: 0; overflow: hidden;   /* collapsed; still read by screen readers */
+    transition: max-height .4s cubic-bezier(.2, .8, .2, 1), margin-top .4s cubic-bezier(.2, .8, .2, 1), opacity .25s ease;
+  }
+  .ig [data-key].is-active .ig-s { max-height: 160px; margin-top: 0; opacity: 1; transition-delay: 0s, 0s, .1s; }
+  .ig-t { transition: color .2s ease; }
+  .ig [data-key].is-active .ig-t { color: var(--raapid-violet); }
+  .ig.ig-done .ig-stack [data-layer] { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .ig .ig-stack .ig-box.is-active { transform: translateY(-8px); }   /* hovered layer lifts */
+  .ig-col li, .ig-fgrid > div { cursor: default; }
+}
+
+/* Below 1190px the canvas no longer fits: stack first, then the lists; connectors hidden */
+@media (max-width: 1189px) {
+  .ig { width: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-group) var(--grid-gap); }
+  .ig-col, .ig-stack { position: relative; left: auto; top: auto; }
+  .ig-workflows, .ig-intel { width: auto; }
+  .ig-workflows .ig-list li { width: auto; }
+  .ig-stack { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .ig-foundation { grid-column: 1 / -1; }
+  .ig-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-item) var(--grid-gap); margin: 0; padding-top: 27px; border-top: 2px solid var(--ig-ink); }
+  .ig-fgrid > div { position: static; width: auto; }
+  .ig-fgrid > [data-key="f-analytics"] .ig-t { white-space: normal; }
+  .ig-cap, .ig-plabel, .ig-hit { display: none; }
+  .ig-link, .ig-dot { display: none; }
+}
+@media (max-width: 640px) {
+  .ig { grid-template-columns: 1fr; }
+  .ig-stack { zoom: .62; }
+  .ig-fgrid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Who RAAPID Serves: band heading · two audience columns · partners strip ---------- */
+:root { --sv-band-img: none; }
+.serves > * { max-width: 1090px; margin-left: auto; margin-right: auto; }   /* same width as the infographic above */                   /* set to url("…") when the banner image arrives */
+.sv-band {
+  padding: var(--space-group) 48px; color: #ffffff; margin-top: 0;
+  background: var(--sv-band-img) right center / cover no-repeat, linear-gradient(100deg, #3f3db5 0%, var(--raapid-violet) 45%, #1b1446 100%);
+}
+/* option B: plain heading on white, inset to the same 1090px width as its columns (via .serves > *) */
+.sv-head .serves-title { margin: 0; }
+.serves--thumbs .sv-cols { margin-top: var(--head-gap); }   /* same heading-to-content gap as the other sections */
+.sv-band .eyebrow { color: #ffffff; }
+.sv-band .icon-pentagon { filter: brightness(0) invert(1); }   /* white pentagon on the band */
+.sv-band .serves-title, .sv-band .serves-title .t-h1-bold { color: #ffffff; margin: 0; }
+.sv-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--grid-gap) * 2); margin-top: var(--space-group); }   /* 64px between the columns (48px on smaller screens) */
+.sv-col { display: flex; flex-direction: column; }
+.sv-media { position: relative; margin: 0 0 var(--space-item); }   /* option B: buyer image as wide as the list, eyebrow inside it */
+.sv-thumb { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; object-position: center bottom; }   /* placeholder image: cubes kept in frame, clear space top-left for the eyebrow */
+.sv-media .eyebrow { position: absolute; top: var(--space-item); left: var(--space-item); margin: 0; }
+.sv-col h3 { margin: 0; max-width: 480px; }
+.sv-text { margin: var(--space-item) 0 0; max-width: 460px; color: var(--ink-3); }
+.sv-list { list-style: none; margin: var(--space-group) 0 0; padding: 0; border-top: 1px solid var(--rule); border-bottom: 2px solid var(--ink); }
+.sv-list li + li { border-top: 1px solid var(--rule); }
+.sv-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); padding: var(--space-item) var(--space-item) var(--space-item) 16px; color: var(--ink); transition: background-color .15s ease; }
+.sv-list a:hover { background: var(--serve-hover); text-decoration: none; }
+.sv-arrow { width: 15px; height: 13px; flex: none; color: var(--ink); transition: transform .15s ease; }
+.sv-list a:hover .sv-arrow { transform: translateX(4px); color: var(--raapid-violet); }
+.sv-more { align-self: flex-start; margin-top: var(--space-item); }   /* tertiary CTA, left-aligned under each list */
+.sv-partners { margin-top: var(--space-group); padding: var(--space-group) 48px; background: #e9e9eb; color: var(--brand-navy); }
+.sv-partners p { margin: 0; }
+.sv-partners .t-body-l-light { color: var(--ink); margin-top: 4px; }
+.sv-partners-link { color: var(--brand-navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.sv-partners-link:hover { color: var(--raapid-violet); }
+@media (max-width: 960px) {
+  .sv-cols { grid-template-columns: 1fr; row-gap: var(--space-group); }
+  .sv-band, .sv-partners { padding: var(--space-group) var(--space-item); }
+}
+
+/* ---------- Who RAAPID Serves ---------- */
+.serves-title { margin: 0; max-width: 1000px; }
+/* Image-led cards: photo + headline first, details revealed on hover / focus / tap */
+.serve-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap);
+  margin-top: var(--head-gap);
+}
+.serve-card {
+  position: relative; overflow: hidden; isolation: isolate; min-height: 720px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  color: var(--brand-navy); outline: none; cursor: pointer;          /* dark text on the light lavender artwork */
+}
+.serve-card:focus-visible { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--raapid-violet); }
+.serve-photo {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;   /* glass shapes stay at the top of the card */
+  background: #ebe7fb; border-radius: 0;           /* image's lavender while it loads */
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.serve-card:hover .serve-photo, .serve-card.open .serve-photo { transform: scale(1.04); }
+:root { --serve-hover: #f4f4f6; }            /* light grey (same grey as the partners strip) */
+.serve-card::before {                       /* resting state: soft lavender veil behind the headline */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(241, 238, 252, 0) 40%, rgba(241, 238, 252, .85) 100%);
+}
+.serve-card::after {                        /* hover / open: solid light grey fills the card */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--serve-hover); opacity: 0;
+  transition: opacity .35s ease;
+}
+.serve-card:hover::after, .serve-card:focus-within::after, .serve-card.open::after { opacity: 1; }
+.serve-content { padding: 48px; }
+.serve-label {                              /* eyebrow tag pinned to the top-left of the card */
+  position: absolute; top: 48px; left: 48px; right: 48px; margin: 0; color: var(--raapid-violet);
+}
+.serve-content h3 { margin: 0; max-width: 560px; }
+.serve-hint { margin-top: var(--space-item); color: var(--ink-2); }
+.serve-card:hover .serve-hint, .serve-card:focus-within .serve-hint, .serve-card.open .serve-hint { display: none; }
+.serve-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; }
+.serve-reveal > div { overflow: hidden; }
+.serve-card:hover .serve-reveal, .serve-card:focus-within .serve-reveal, .serve-card.open .serve-reveal { grid-template-rows: 1fr; opacity: 1; }
+.serve-text { margin-top: var(--space-close); max-width: 560px; color: var(--ink-2); }
+.serve-list { list-style: none; margin: var(--space-item) 0 0; padding: 0; border-top: 1px solid rgba(33, 21, 74, .16); }
+.serve-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid rgba(33, 21, 74, .16); color: var(--brand-navy);
+}
+.serve-arrow { width: 15px; height: 13px; flex: none; color: var(--raapid-violet); transition: transform .15s ease; }
+.serve-list a:hover .serve-arrow { transform: translateX(4px); }
+.serve-card .rb-secondary { margin-top: var(--space-item); align-self: flex-start; }
+
+.partners-line {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); flex-wrap: wrap;
+  margin-top: var(--grid-gap); padding: var(--space-item) 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.partners-line p { margin: 0; color: var(--ink-2); }
+.partners-line .t-body-s-bold { color: var(--ink); }
+.partners-link { white-space: nowrap; }
+
+/* ---------- Why Trust RAAPID ---------- */
+.trust-grid {
+  display: grid;
+  grid-template-columns: 256fr 387fr 36fr 321fr;   /* text | image | gutter | stats (from screenshot) */
+  grid-template-rows: auto 1fr;
+}
+.trust-head { grid-column: 1 / 3; grid-row: 1; position: relative; z-index: 1; padding-top: 40px; }
+.trust-head h2 { margin: 0; max-width: 800px; }
+.trust-head .t-h1-bold { display: block; }
+.trust-image { display: block; grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; aspect-ratio: 710 / 910; object-fit: cover; border-radius: 0; }
+.trust-stats {
+  grid-column: 4; grid-row: 1 / 3; align-self: center;
+  display: flex; flex-direction: column; gap: var(--head-gap);
+}
+.trust-stat p { margin: 0; }
+.trust-desc { margin-top: var(--space-close) !important; max-width: 560px; color: var(--ink-3); }
+.story-link {
+  display: flex;
+  margin-top: var(--space-item); padding-top: var(--space-close); border-top: 1px solid var(--rule);
+}
+
+/* ---------- RAAPID Labs: sleek violet band ----------
+   plain RAAPID violet · heading left (6 cols) · copy + CTA right (5 cols) · top-aligned */
+:root { --labs-bg: var(--raapid-violet); }
+.labs {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start;   /* heading and copy share the same top line */
+  background: var(--labs-bg);                   /* plain RAAPID violet, no image */
+  color: #ffffff;
+  padding: 80px 64px;
+}
+.labs-title { grid-column: 1 / span 6; margin: 0; text-wrap: balance; }
+.labs-side { grid-column: 1 / span 6; margin-top: var(--space-item); }   /* heading, subline and CTA stacked on the left; right side left empty */
+.labs-text { margin: 0; color: #ffffff; max-width: 520px; }
+.labs .rb { margin-top: var(--space-item); }
+
+/* ---------- Building the next (news) ---------- */
+.news h2 { margin: 0; }
+/* Lead story (left, 7 cols): text on top, image below.
+   Side stories (right, 5 cols): text left, image right, divided by hairline rules. No card fills.
+   The lead image sets the height; the two side stories share it equally, so both columns end together. */
+.news-grid {
+  display: grid; margin-top: var(--head-gap);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--grid-gap); align-items: stretch;
+}
+.news-card { cursor: pointer; }
+.news-card--lead { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: var(--space-item); }
+.news-card--lead .news-body { padding-bottom: var(--space-item); }
+.news-card--lead .news-media { aspect-ratio: 16 / 10; }
+.news-media { overflow: hidden; }
+
+.news-side { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.news-side .news-card {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--grid-gap);
+  padding: var(--space-item) 0; border-bottom: 1px solid var(--rule);
+}
+.news-side .news-body { display: flex; flex-direction: column; justify-content: space-between; }   /* headline top, link bottom */
+.news-side .news-media { height: 100%; min-height: 160px; }
+.news-img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+/* Hovering anywhere on a card zooms its image and puts its CTA in hover state */
+.news-card.is-hover .news-img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .news-img { transition: none; } }
+
+.news-card p { margin: 0; color: var(--ink); }
+.news-lead { color: var(--ink-3); }
+.news-card--lead p { max-width: 640px; }
+.news-link {
+  display: inline-flex; align-self: flex-start;     /* no rule above the link */
+  margin-top: var(--space-item);
+}
+
+/* ---------- Footer: navy with RAAPID violet glow · heading + CTA left, links right ---------- */
+:root {
+  --footer-accent: var(--brand-navy);          /* menu panel titles (light background) */
+  --footer-bg: var(--brand-navy);
+  /* Solid lavender tints of the navy (not pure white / alpha white) so the footer stays calm.
+     Contrast: on #1a0649 / on the brightest violet glow at the base (#3a3097). All pass WCAG AA. */
+  --footer-text-strong: #ffffff;                /* hover only: 18 / 10.2 */
+  --footer-text: #e7e4f7;                       /* footer heading: 14.4 / 8.2 */
+  --footer-text-head: #f6f4f4;                  /* column heads (True White): 16.4 / 9.4 */
+  --footer-text-2: #b3ade0;                     /* links, contact, icons: 8.5 / 4.9 */
+  --footer-text-3: #b3ade0;                     /* meta (copyright, legal): 8.5 / 4.9 */
+  --footer-rule: rgba(255, 255, 255, .16);
+}
+.site-footer {
+  position: relative; overflow: hidden; isolation: isolate; color: var(--footer-text-2);
+  /* contained box on the white page: aligned to the page margins, rounded corners */
+  width: calc(100% - 2 * var(--page-x)); max-width: calc(var(--max) - 160px);
+  margin: var(--section-y) auto 0; border-radius: 0;   /* top margin + section padding above = same gap as between sections; flush on the bottom edge */
+  --art-w: min(56%, 960px);                      /* artwork size: top-right corner only */
+  background:
+    radial-gradient(120% 60% at 50% 115%, rgba(85, 83, 214, .75) 0%, rgba(85, 83, 214, 0) 70%),   /* violet glow at the base of the footer */
+    #1a0649;                                     /* matches the artwork's edge colour */
+}
+/* Artwork: glass shapes tucked into the top-right corner, fading out at the left and bottom */
+.site-footer::before {
+  content: ""; position: absolute; top: 0; right: 0; z-index: -1; pointer-events: none;
+  width: var(--art-w); aspect-ratio: 1659 / 948;
+  background: url("img-footer-v002.png") right top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
+          mask-composite: intersect;
+}
+.site-footer > .container { max-width: none; padding: calc(var(--section-y) * 2) 64px var(--space-group); }   /* inner padding of the box */
+
+.footer-top {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap);
+  align-items: start;
+}
+/* Top band: logo, then heading (left) + CTA (right) across all 12 columns */
+.footer-intro {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: end;
+}
+.footer-logo { grid-column: 1 / -1; }
+.footer-logo img { display: block; height: 40px; width: auto; }
+.footer-title { grid-column: 1 / span 8; margin: var(--space-group) 0 0; color: var(--footer-text); text-wrap: balance; }
+.footer-cta { grid-column: 10 / -1; justify-self: end; }
+.site-footer .footer-cta {                      /* white fill on navy for maximum contrast (16.5 : 1) */
+  --rb-pri-bg: #ffffff; --rb-pri-fg: var(--brand-navy);
+  --rb-pri-bg-h: var(--raapid-violet); --rb-pri-fg-h: #ffffff;
+}
+
+.footer-links {
+  grid-column: 1 / -1;                          /* page links spread across all 12 columns */
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr);   /* contact column a little wider so the 5 social icons sit on one line */
+  column-gap: var(--grid-gap); row-gap: var(--space-group);
+  margin-top: var(--head-gap); padding-top: var(--space-group); border-top: 1px solid var(--footer-rule);
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-close); }
+.footer-head { margin: 0 0 var(--space-item); color: var(--footer-text-head); }
+.footer-col a { color: var(--footer-text-2); transition: color .15s ease; }
+.footer-col a:hover { color: var(--footer-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+.footer-col-pages a { color: var(--footer-text-head); }   /* top-level pages: full header treatment */
+.footer-contact a { white-space: nowrap; }
+:root { --signal-green: #cede00; }
+.social-list { flex-direction: row !important; flex-wrap: wrap; gap: var(--space-close) !important; margin-top: var(--space-item) !important; }
+.footer-col .social-btn {                       /* icon only: no circle, lavender; white on hover */
+  display: grid; place-items: center; width: 24px; height: 24px;
+  color: var(--footer-text-2); transition: color .15s ease, transform .15s ease;
+}
+.social-btn svg { width: 24px; height: 24px; }
+.footer-col .social-btn:hover { color: var(--footer-text-strong); transform: translateY(-2px); text-decoration: none; }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-item); flex-wrap: wrap;
+  margin-top: calc(var(--section-y) * 2); padding-top: var(--space-item);
+  border-top: 1px solid var(--footer-rule); color: var(--footer-text-3);
+}
+.footer-bottom p { margin: 0; }
+.footer-legal { display: flex; gap: var(--space-item); }
+.footer-legal a { color: var(--footer-text-2); transition: color .15s ease; }
+.footer-legal a:hover { color: var(--footer-text-strong); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Sub-heading colour (light backgrounds only) ----------
+   Headings + sub-headings = navy; body copy stays neutral (--ink / --ink-2 / --ink-3). */
+.eyebrow,
+.tagline,
+.trust-stat .t-h2-bold,
+.news-card .t-body-l-bold,
+.news-card .t-body-s-bold,
+.partners-line .t-body-s-bold { color: var(--brand-navy); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1439px) {      /* not enough width for logo + six menu items + search + demo on one row */
+  .header-nav { height: auto; grid-template-columns: auto 1fr auto; grid-template-rows: 72px 56px;
+    grid-template-areas: "brand . actions" "nav nav nav"; }
+  .nav-trigger { height: 56px; }
+  .primary-nav { gap: 32px; justify-self: start; }
+}
+@media (max-width: 1280px) {
+  :root { --page-x: 48px; }
+  .utility { gap: 28px; }
+  .mega { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega-about-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* half-width panel: 2 + 2 + 1 */
+  .footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 1100px) {
+  .footer-title { grid-column: 1 / -1; }
+  .footer-cta { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-group); }
+  :root { --head-gap: 56px; }
+  .serve-cards { grid-template-columns: 1fr; }
+  .serve-card { min-height: 560px; }
+  .trust-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 48px; }
+  .trust-head, .trust-image, .trust-stats { grid-column: 1; grid-row: auto; }
+  .trust-head { padding-top: 0; }
+  .trust-image { aspect-ratio: 4 / 3; }
+  .trust-stats { gap: 56px; }
+  .labs { padding: 64px 48px; }
+  .labs-title, .labs-side { grid-column: 1 / -1; }
+  .labs-side { margin-top: var(--space-item); }
+  .news-grid { grid-template-columns: 1fr; row-gap: var(--space-group); }
+  .news-card--lead .news-media { aspect-ratio: 4 / 3; }
+  .news-side .news-media { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 960px) {
+  .site-footer > .container { padding-left: 40px; padding-right: 40px; }
+  .site-footer { --art-w: 90%; }
+  :root { --section-y: 48px; --head-gap: 48px; --grid-gap: 24px; --page-x: 32px; --space-group: 40px; }
+  .hero { grid-template-columns: 1fr; gap: 56px; }
+  .hero-visual { justify-self: center; max-width: 560px; }
+  .stats { grid-template-columns: 1fr; gap: 48px; }
+  .br-desktop { display: none; }
+  .platform-head br { display: none; }
+  .mega, .mega-about { grid-template-columns: 1fr; gap: 24px; padding: 24px; max-height: 70vh; overflow-y: auto; }
+  .mega-desc { max-width: none; }
+  .mega-about-list { grid-column: auto; }
+  .mega-about-list ul { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; gap: 56px; }
+  .pillar-icon { width: 148px; height: 124px; }
+  .pillar { --ih: 124px; --iw: 131px; } .pillar:nth-child(2) { --iw: 149px; } .pillar:nth-child(3) { --iw: 88px; }
+}
+@media (max-width: 640px) {
+  .site-footer > .container { padding-left: 20px; padding-right: 20px; }
+  :root { --section-y: 40px; --head-gap: 40px; --page-x: 16px; --space-close: 12px; --space-item: 16px; }
+  .serve-card { min-height: 0; padding-top: 160px; }
+  .serve-content { padding: 28px 20px; }
+  .serve-label { top: 28px; left: 20px; right: 20px; }
+  /* Phones: card headline steps down to 36/36 (H3 size) so "reimbursement." fits */
+  .serve-content h3, .serve-content h3 .t-h2-bold { font-size: 36px; line-height: 36px; letter-spacing: -0.03em; }   /* keeps Light + Bold, steps size down to H3 (36/36) */
+  /* Phones have no hover: always show the details */
+  .serve-reveal { grid-template-rows: 1fr; opacity: 1; }
+  .serve-hint { display: none; }
+  .serve-card::before { background: linear-gradient(180deg, rgba(241, 238, 252, .1) 0%, rgba(241, 238, 252, .92) 35%); }
+  .serve-card .rb { white-space: normal; }
+  .labs { padding: 48px 20px; }
+  .labs-title { hyphens: manual; -webkit-hyphens: manual; }   /* only "break-throughs" may split, via a soft hyphen */
+  .news-side .news-card { grid-template-columns: 1fr; row-gap: var(--space-item); }
+  .news-side .news-media { order: -1; }                 /* phones: image above its text */
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .header-top { height: 44px; }
+  .logo { height: 47px; }   /* 36px + 30% */
+  .utility { gap: 20px; }
+  .header-actions { gap: 16px; }
+  .header-actions .rb .label { display: none; }          /* phones: demo button shows its icon only */
+  .header-nav { grid-template-rows: 64px 48px; padding-bottom: 8px; }
+  .nav-trigger { height: 48px; }
+  .mega { padding: 20px 16px; }
+  .primary-nav { gap: 24px; max-width: 100%; }
+  .eyebrow { gap: 12px; }
+}
+</style>
+</head>
+<body class="rb-white">
+
+<header class="site-header">
+  <div class="container">
+    <!-- Row 1: utility links -->
+    <div class="header-top">
+      <div class="utility">
+        <a href="#" class="search-link" aria-label="Search"><svg class="icon-search" viewBox="0 0 33.2308 33.2308" fill="none" aria-hidden="true"><path d="M13.9145 23.0533C18.9616 23.0533 23.053 18.9619 23.053 13.9148C23.053 8.86779 18.9616 4.77637 13.9145 4.77637C8.86749 4.77637 4.77607 8.86779 4.77607 13.9148C4.77607 18.9619 8.86749 23.0533 13.9145 23.0533Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.7688 20.7691L29.0765 29.0768" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a href="#" class="text-link t-link-s-regular">News</a>
+        <a href="#" class="text-link t-link-s-regular">Customer Login</a>
+        <a href="#" class="text-link t-link-s-regular">Contact</a>
+      </div>
+    </div>
+
+    <!-- Row 2: logo · primary menu · search + demo -->
+    <div class="header-nav">
+      <a href="#" class="brand" aria-label="RAAPID home"><img class="logo" src="raapid-logo.svg" alt="RAAPID"></a>
+      <nav class="primary-nav" aria-label="Primary">
+
+        <!-- HEALTH PLANS -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-hp">Health Plans<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-hp" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Health Plans</p>
+              <p class="mega-desc t-body-s-regular">Protect revenue and reimbursement with clinically defensible decisions.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Risk Adjustment</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-risk-adjustment.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Retrospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Find missed and unsupported conditions across member charts.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-radv-audit.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RADV &amp; Audit Readiness <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Support submitted diagnoses with traceable clinical evidence and prepare for audit.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Pre-Payment Validation</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-payment-integrity.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Payment Integrity <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Validate claims against clinical evidence before payment.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Coding Services</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-coding-services.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting risk adjustment workflows.</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROVIDERS & HEALTH SYSTEMS -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-pr">Providers &amp; Health Systems<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-pr" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Providers &amp; Health Systems</p>
+              <p class="mega-desc t-body-s-regular">Improve documentation, coding and reimbursement across the clinical workflow.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Risk Adjustment</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-risk-adjustment.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Prospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Surface clinically supported conditions before and around the patient encounter.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Mid Revenue Cycle</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-cdi.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Clinical Documentation Improvement <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Identify and resolve documentation gaps while the patient is still in care.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-medical-coding.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">AI-assisted coding your coders can review and verify.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Coding Services</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-coding-services.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting mid-revenue-cycle coding workflows.</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATFORM -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-pl">Platform<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-pl" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Platform</p>
+              <p class="mega-desc t-body-s-regular">One clinical intelligence platform across specialized revenue and reimbursement workflows.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Platform</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-raapid-platform.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RAAPID Platform <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">The AI-native decision engine powered by Neuro-Symbolic AI.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Build on RAAPID</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-build-on-raapid.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">AI-as-a-Service <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Embed RAAPID’s clinical intelligence into your own workflows and solutions.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Secure on RAAPID</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-security-trust.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Security &amp; Trust <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">State-of-the-art security measures for patient data protection &amp; confidentiality</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSIGHTS / RAAPID LABS (plain links) -->
+        <div class="nav-item"><a href="#" class="nav-trigger t-link-s-regular">Insights</a></div>
+        <div class="nav-item"><a href="#labs-title" class="nav-trigger t-link-s-regular">RAAPID Labs</a></div>
+
+        <!-- ABOUT -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-ab">About<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega mega-about" id="mega-ab" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">About</p>
+              <p class="mega-desc t-body-s-regular">The people, partners and purpose behind RAAPID.</p>
+            </div>
+            <div class="mega-group mega-about-list">
+              <ul>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-our-story.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Story</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-leadership.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Leadership</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-partners.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Partners</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-careers.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Careers</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-request-demo.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Request a demo</span><img src="arrow-right.svg" alt=""></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="rb rb-primary rb-compact">
+          <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+          <span class="label t-link-s-medium">Request a demo</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Clinical AI for Healthcare Revenue Integrity</p>
+
+        <h1 class="t-h1-light split-head">Clinical Intelligence that <span class="t-h1-bold">drives your financial outcomes.</span></h1>
+
+        <p class="tagline t-body-m-bold">Measured. Guaranteed. Defensible.</p>
+
+        <p class="lede t-body-s-regular">RAAPID transforms complex clinical data into accurate, evidence-backed decisions across risk adjustment, coding and payment, helping capture the revenue you’re entitled to while maintaining coding accuracy and compliance.</p>
+
+        <a href="#" class="rb rb-primary">
+          <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+          <span class="t-link-s-medium">Request a demo</span>
+        </a>
+      </div>
+
+      <div class="hero-visual hero-layers" role="img" aria-label="Clinical records flowing through RAAPID's AI layers into validated, compliant outcomes and revenue growth">
+        <img src="img-banner-478-p1.webp" alt="" width="1400" height="1128">
+        <img src="img-banner-478-p2.webp" alt="" width="1400" height="1128">
+        <img src="img-banner-478-p3.webp" alt="" width="1400" height="1128">
+        <img src="img-banner-478-p4.webp" alt="" width="1400" height="1128">
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Stats ---------- -->
+  <section class="container" aria-label="RAAPID by the numbers">
+    <div class="stats">
+      <div class="stat">
+        <p class="stat-value t-display-m">25+</p>
+        <p class="stat-label t-body-s-regular">Health Plan and Provider customers</p>
+      </div>
+      <div class="stat">
+        <p class="stat-value t-display-m">500M</p>
+        <p class="stat-label t-body-s-regular">Chart pages processed annually</p>
+      </div>
+      <div class="stat">
+        <p class="stat-value t-display-m">1M+</p>
+        <p class="stat-label t-body-s-regular">Members reviewed to date</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Client logo strip ---------- -->
+  <section class="container clients" aria-labelledby="clients-title">
+    <div class="clients-head">
+      <h2 id="clients-title" class="clients-title t-h3-light split-head">Trusted by Leading Healthcare Organizations</h2>
+    </div>
+    <div class="logo-marquee">
+      <ul class="logo-track">
+          <li><img src="logo-sentara.png" alt="Sentara" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="logo-upmc.png" alt="UPMC" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="logo-louisiana-blue.png" alt="Louisiana Blue" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="logo-bcbs-michigan.png" alt="Blue Cross Blue Shield of Michigan" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="logo-horizon.png" alt="Horizon Blue Cross Blue Shield of New Jersey" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="logo-arkansas-bcbs.png" alt="Arkansas Blue Cross Blue Shield" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="logo-bcbs-rhode-island.png" alt="Blue Cross Blue Shield of Rhode Island" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
+      <ul class="logo-track" aria-hidden="true">
+          <li><img src="logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="logo-upmc.png" alt="" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="logo-louisiana-blue.png" alt="" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="logo-bcbs-michigan.png" alt="" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- The RAAPID Difference ---------- -->
+  <section class="container difference" aria-labelledby="difference-title">
+    <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">The RAAPID Difference</p>
+
+    <h2 id="difference-title" class="difference-title t-h1-light split-head">AI you can <span class="t-h1-bold">trust</span>. Outcomes<br class="br-desktop"> you can <span class="t-h1-bold">account for</span>.</h2>
+
+    <div class="pillars">
+      <article class="pillar">
+        <img class="pillar-icon" src="icon-measured.webp" alt="" width="199" height="164">
+        <h3 class="t-h3-semibold">Measured</h3>
+        <p class="pillar-text t-body-s-regular">We define success with you upfront: your baseline, performance targets and timeframe.</p>
+      </article>
+      <article class="pillar">
+        <img class="pillar-icon" src="icon-guaranteed.webp" alt="" width="199" height="164">
+        <h3 class="t-h3-semibold">Guaranteed</h3>
+        <p class="pillar-text t-body-s-regular">We align commercial commitments to agreed performance outcomes, making accountability part of the engagement.</p>
+      </article>
+      <article class="pillar">
+        <img class="pillar-icon" src="icon-defensible.webp" alt="" width="199" height="164">
+        <h3 class="t-h3-semibold">Defensible</h3>
+        <p class="pillar-text t-body-s-regular">RAAPID recommendations are linked to supporting clinical evidence and rationale, ready for clinical review, coding validation and audit.</p>
+      </article>
+    </div>
+
+    <p class="difference-note t-body-xs-regular">*Every commitment is set against measures we agree with you.</p>
+  </section>
+
+  <!-- ---------- Recognition ticker ---------- -->
+  <section class="container ticker-wrap" aria-label="Backing and recognition">
+    <div class="ticker">
+      <div class="ticker-track">
+        <!-- Group A (read by screen readers) -->
+        <div class="ticker-group">
+          <p class="ticker-item"><span class="t-body-l-light">Backed by </span><span class="t-body-l-bold">Microsoft M12, UPMC Enterprises, Healthworx</span><span class="t-body-l-light"> (CareFirst)</span></p>
+          <span class="ticker-sep t-body-l-light" aria-hidden="true">|</span>
+          <p class="ticker-item"><span class="t-body-l-light">Featured in the </span><span class="t-body-l-bold">2026 KLAS Emerging Company</span><span class="t-body-l-light"> Spotlight</span></p>
+          <span class="ticker-sep t-body-l-light" aria-hidden="true">|</span>
+        </div>
+        <!-- Group B (visual duplicate for a seamless loop) -->
+        <div class="ticker-group" aria-hidden="true">
+          <p class="ticker-item"><span class="t-body-l-light">Backed by </span><span class="t-body-l-bold">Microsoft M12, UPMC Enterprises, Healthworx</span><span class="t-body-l-light"> (CareFirst)</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+          <p class="ticker-item"><span class="t-body-l-light">Featured in the </span><span class="t-body-l-bold">2026 KLAS Emerging Company</span><span class="t-body-l-light"> Spotlight</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+        </div>
+        <!-- Groups C &amp; D (extra duplicates so the loop stays seamless on very wide screens) -->
+        <div class="ticker-group" aria-hidden="true">
+          <p class="ticker-item"><span class="t-body-l-light">Backed by </span><span class="t-body-l-bold">Microsoft M12, UPMC Enterprises, Healthworx</span><span class="t-body-l-light"> (CareFirst)</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+          <p class="ticker-item"><span class="t-body-l-light">Featured in the </span><span class="t-body-l-bold">2026 KLAS Emerging Company</span><span class="t-body-l-light"> Spotlight</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <p class="ticker-item"><span class="t-body-l-light">Backed by </span><span class="t-body-l-bold">Microsoft M12, UPMC Enterprises, Healthworx</span><span class="t-body-l-light"> (CareFirst)</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+          <p class="ticker-item"><span class="t-body-l-light">Featured in the </span><span class="t-body-l-bold">2026 KLAS Emerging Company</span><span class="t-body-l-light"> Spotlight</span></p>
+          <span class="ticker-sep t-body-l-light">|</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- How RAAPID Delivers (platform) ---------- -->
+  <section class="container platform" aria-labelledby="platform-title">
+    <header class="platform-head">
+      <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">How RAAPID Delivers</p>
+      <h2 id="platform-title" class="t-h1-light split-head"><span class="t-h1-bold">One intelligence platform,</span><br> purpose-built for multiple workflows.</h2>
+      <p class="platform-lede t-body-s-regular">RAAPID’s AI-native decision intelligence platform brings together healthcare workflows, clinical evidence, and enterprise capabilities your organization needs.</p>
+    </header>
+
+    <div class="ig" role="group" aria-label="RAAPID platform: workflows on top of the intelligence layers, built on an enterprise foundation">
+      <!-- Workflows -->
+      <div class="ig-col ig-workflows">
+        <h3 class="ig-h">Workflows</h3>
+        <ul class="ig-list">
+          <li data-key="risk"><p class="ig-t">Risk adjustment</p><p class="ig-s">Retrospective • Prospective • RADV</p></li>
+          <li data-key="coding"><p class="ig-t">Medical coding</p><p class="ig-s">Inpatient • Outpatient</p></li>
+          <li data-key="cdi"><p class="ig-t">Clinical documentation improvement</p></li>
+          <li data-key="payment"><p class="ig-t">Payment integrity</p><p class="ig-s">Pre-payment validation</p></li>
+        </ul>
+      </div>
+
+      <!-- Layered platform illustration (decorative; the lists carry the content) -->
+      <div class="ig-stack" aria-hidden="true">
+        <div class="ig-box ig-shadow" data-layer="0" style="left:349.0px;top:526.1px;width:126.665px;height:62px"><span class="ig-face" style="width:70.891px;height:70.134px"></span></div>
+        <div class="ig-box ig-shadow" data-layer="0" style="left:185.1px;top:494.8px;width:151.36px;height:74.088px"><span class="ig-face" style="width:84.26px;height:84.26px"></span></div>
+        <div class="ig-box ig-shadow" data-layer="0" style="left:54.8px;top:552.9px;width:151.36px;height:74.088px"><span class="ig-face" style="width:84.26px;height:84.26px"></span></div>
+        <div class="ig-box ig-shadow" data-layer="0" style="left:185.4px;top:614.0px;width:151.36px;height:74.088px"><span class="ig-face" style="width:84.26px;height:84.26px"></span></div>
+        <div class="ig-box ig-pillars" data-layer="0" style="left:42px;top:379px;width:277px;height:330.826px"><img src="ig-pillars-3.svg" alt="" width="277" height="330.826"></div>
+        <div class="ig-box ig-pillars" data-layer="0" style="left:377px;top:442px;width:109px;height:156.826px"><img src="ig-pillar-right.svg" alt="" width="109" height="156.826"></div>
+        <span class="ig-hit ig-hit-short" data-key="f-integration" data-layer="0" style="left:42px;top:468.8px"></span>
+        <span class="ig-hit ig-hit-short" data-key="f-ready" data-layer="0" style="left:207px;top:584.8px"></span>
+        <span class="ig-hit" data-key="f-security" data-layer="0" style="left:210px;top:379px"></span>
+        <span class="ig-hit" data-key="f-analytics" data-layer="0" style="left:377px;top:442px"></span>
+        <span class="ig-plabel" data-key="f-integration" data-layer="0" style="left:102px;top:599.8px">Integration</span>
+        <span class="ig-plabel" data-key="f-ready" data-layer="0" style="left:267px;top:715.8px">Enterprise</span>
+        <span class="ig-plabel" data-key="f-security" data-layer="0" style="left:270px;top:541.8px">Security</span>
+        <span class="ig-plabel" data-key="f-analytics" data-layer="0" style="left:437px;top:604.8px">Analytics</span>
+        <div class="ig-box ig-core" data-key="doc-ai" data-layer="1" style="left:0.2px;top:185.33px;width:521.932px;height:301.338px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-core" data-key="neuro" data-layer="2" style="left:0.2px;top:128.9px;width:521.932px;height:301.338px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-core" data-key="automation" data-layer="3" style="left:0.2px;top:71.93px;width:521.932px;height:301.338px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-tick" data-key="doc-ai" data-layer="1" style="left:59px;top:339px;width:78.808px;height:45.5px"><img src="ig-ticks-b.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-tick" data-key="doc-ai" data-layer="1" style="left:155px;top:396px;width:78.808px;height:45.5px"><img src="ig-ticks-a.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-tick" data-key="neuro" data-layer="2" style="left:59px;top:279px;width:78.808px;height:45.5px"><img src="ig-ticks-b.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-tick" data-key="neuro" data-layer="2" style="left:155px;top:336px;width:78.808px;height:45.5px"><img src="ig-ticks-a.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-tick" data-key="automation" data-layer="3" style="left:59px;top:220px;width:78.808px;height:45.5px"><img src="ig-ticks-b.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-tick" data-key="automation" data-layer="3" style="left:155px;top:277px;width:78.808px;height:45.5px"><img src="ig-ticks-a.svg" alt="" width="79" height="13"></div>
+        <div class="ig-box ig-core ig-label" data-key="doc-ai" data-layer="1" style="left:281.99px;top:374.5px;width:116.047px;height:67px"><span>Document AI</span></div>
+        <div class="ig-box ig-core ig-label" data-key="neuro" data-layer="2" style="left:273.0px;top:291.0px;width:172.339px;height:99.5px"><span>Neuro-Symbolic AI</span></div>
+        <div class="ig-box ig-core ig-label" data-key="automation" data-layer="3" style="left:265.0px;top:216.0px;width:191.392px;height:110.5px"><span>Workflow automation</span></div>
+        <div class="ig-box ig-flow" data-key="risk" data-layer="4" style="left:130.28px;top:0px;width:260.966px;height:150.186px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-flow" data-key="coding" data-layer="4" style="left:0px;top:71px;width:260.966px;height:150.186px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-flow" data-key="payment" data-layer="4" style="left:260.79px;top:70.8px;width:260.966px;height:150.186px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-flow" data-key="cdi" data-layer="4" style="left:130.64px;top:142.81px;width:260.966px;height:150.186px"><span class="ig-face"></span></div>
+        <div class="ig-box ig-flow ig-label" data-key="risk" data-layer="4" style="left:224px;top:62px;width:103.923px;height:60px"><span>Risk<br>adjustment</span></div>
+        <div class="ig-box ig-flow ig-label" data-key="coding" data-layer="4" style="left:97px;top:146.5px;width:80.54px;height:46.5px"><span>Medical<br>coding</span></div>
+        <div class="ig-box ig-flow ig-label" data-key="cdi" data-layer="4" style="left:216px;top:188.5px;width:140.296px;height:81px"><span>Clinical<br>documentation<br>improvement</span></div>
+        <div class="ig-box ig-flow ig-label" data-key="payment" data-layer="4" style="left:359px;top:139px;width:96.129px;height:55.5px"><span>Payment<br>integrity</span></div>
+      </div>
+
+      <!-- Intelligence -->
+      <div class="ig-col ig-intel">
+        <h3 class="ig-h">Intelligence</h3>
+        <ul class="ig-list">
+          <li data-key="automation"><p class="ig-t">Workflow automation</p><p class="ig-s">Routes evidence-backed recommendations into review and coding workflows.</p></li>
+          <li data-key="neuro"><p class="ig-t">Neuro-Symbolic AI</p><p class="ig-s">Combines clinical pattern recognition with rule-based reasoning to evaluate supporting evidence and make recommendations traceable.</p></li>
+          <li data-key="doc-ai"><p class="ig-t">Document AI</p><p class="ig-s">Extracts and structures clinical information from unstructured records, preserving context and relationships.</p></li>
+        </ul>
+      </div>
+
+      <!-- Connectors (Figma vectors) -->
+      <span class="ig-link ig-link-w" aria-hidden="true"><img src="ig-line-workflows.svg" alt="" width="110" height="94"></span>
+      <span class="ig-link ig-link-i1" aria-hidden="true"><img src="ig-line-intel-1.svg" alt="" width="120" height="172"></span>
+      <span class="ig-link ig-link-i2" aria-hidden="true"><img src="ig-line-intel-2.svg" alt="" width="87" height="207"></span>
+      <span class="ig-link ig-link-i3" aria-hidden="true"><img src="ig-line-intel-3.svg" alt="" width="87" height="217"></span>
+      <span class="ig-dot ig-dot-l" aria-hidden="true"><img src="ig-dot-left.svg" alt="" width="10" height="10"></span>
+      <span class="ig-dot ig-dot-1" aria-hidden="true"><img src="ig-dot-right.svg" alt="" width="10" height="10"></span>
+      <span class="ig-dot ig-dot-2" aria-hidden="true"><img src="ig-dot-right.svg" alt="" width="10" height="10"></span>
+      <span class="ig-dot ig-dot-3" aria-hidden="true"><img src="ig-dot-right.svg" alt="" width="10" height="10"></span>
+
+      <!-- Enterprise foundation -->
+      <span class="ig-link ig-frule ig-frule-l" aria-hidden="true"></span>
+      <span class="ig-link ig-frule ig-frule-r" aria-hidden="true"></span>
+      <div class="ig-cap" aria-hidden="true">
+        <p class="ig-cap-hint">Hover any layer to explore</p>
+      </div>
+
+      <div class="ig-foundation" role="group" aria-label="Enterprise foundation">
+        <div class="ig-fgrid">
+          <div data-key="f-security"><p class="ig-t">Security and compliance</p><p class="ig-s">HITRUST r2 certified • SOC 2<br>Type II • HIPAA safeguards</p></div>
+          <div data-key="f-integration"><p class="ig-t">Integration</p><p class="ig-s">EHR embedding • APIs • cloud-native</p></div>
+          <div data-key="f-analytics"><p class="ig-t">Analytics and reporting</p><p class="ig-s">Program and enterprise performance</p></div>
+          <div data-key="f-ready"><p class="ig-t">Enterprise ready</p><p class="ig-s">Single-tenant. No training on your data</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Who RAAPID Serves ---------- -->
+
+  <section class="container serves" aria-labelledby="serves-title">
+    <div class="sv-band">
+      <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Who RAAPID Serves</p>
+      <h2 id="serves-title" class="serves-title t-h1-light split-head">Solve for your healthcare priorities,<br class="br-desktop"> <span class="t-h1-bold">we tailor to them.</span></h2>
+    </div>
+
+    <div class="sv-cols">
+      <article class="sv-col" aria-labelledby="aud-plans">
+        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Health Plans</p>
+        <h3 id="aud-plans" class="t-h3-semibold">Capture risk accurately. Protect appropriate reimbursement.</h3>
+        <ul class="sv-list">
+          <li><a href="#" class="t-link-s-regular"><span>Retrospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>RADV &amp; Audit Readiness</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Payment Integrity</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+        </ul>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Health Plans</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+      </article>
+      <article class="sv-col" aria-labelledby="aud-providers">
+        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Providers &amp; Health Systems</p>
+        <h3 id="aud-providers" class="t-h3-semibold">Strengthen documentation. Support accurate reimbursement.</h3>
+        <ul class="sv-list">
+          <li><a href="#" class="t-link-s-regular"><span>Prospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Clinical Documentation Improvement</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding (Inpatient &amp; Outpatient)</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+        </ul>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Providers &amp; Health Systems</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+      </article>
+    </div>
+
+    <div class="sv-partners">
+      <p class="t-body-l-bold">For healthcare technology partners:</p>
+      <p class="t-body-l-light">Embed RAAPID clinical intelligence into your solutions through APIs and <a href="#" class="sv-partners-link t-body-l-bold">AI-as-a-Service</a>.</p>
+    </div>
+  </section>
+
+  <!-- OPTION B: Who RAAPID Serves with a small image per buyer -->
+  <section class="container serves serves--thumbs" aria-labelledby="serves-title-b">
+    <div class="sv-head">
+      <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Who RAAPID Serves</p>
+      <h2 id="serves-title-b" class="serves-title t-h1-light split-head">Solve for your healthcare priorities,<br class="br-desktop"> <span class="t-h1-bold">we tailor to them.</span></h2>
+    </div>
+
+    <div class="sv-cols">
+      <article class="sv-col" aria-labelledby="aud-plans-b">
+        <div class="sv-media">
+          <img class="sv-thumb" src="img-who-raapid-serves-dummy.webp" alt="" width="1034" height="582" loading="lazy">
+          <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Health Plans</p>
+        </div>
+        <h3 id="aud-plans-b" class="t-h3-semibold">Capture risk accurately. Protect appropriate reimbursement.</h3>
+        <ul class="sv-list">
+          <li><a href="#" class="t-link-s-regular"><span>Retrospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>RADV &amp; Audit Readiness</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Payment Integrity</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+        </ul>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Health Plans</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+      </article>
+      <article class="sv-col" aria-labelledby="aud-providers-b">
+        <div class="sv-media">
+          <img class="sv-thumb" src="img-who-raapid-serves-dummy.webp" alt="" width="1034" height="582" loading="lazy">
+          <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Providers &amp; Health Systems</p>
+        </div>
+        <h3 id="aud-providers-b" class="t-h3-semibold">Strengthen documentation. Support accurate reimbursement.</h3>
+        <ul class="sv-list">
+          <li><a href="#" class="t-link-s-regular"><span>Prospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Clinical Documentation Improvement</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding (Inpatient &amp; Outpatient)</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
+        </ul>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Providers &amp; Health Systems</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+      </article>
+    </div>
+
+    <div class="sv-partners">
+      <p class="t-body-l-bold">For healthcare technology partners:</p>
+      <p class="t-body-l-light">Embed RAAPID clinical intelligence into your solutions through APIs and <a href="#" class="sv-partners-link t-body-l-bold">AI-as-a-Service</a>.</p>
+    </div>
+  </section>
+
+  <!-- ---------- Why Trust RAAPID ---------- -->
+  <section class="container trust" aria-labelledby="trust-title">
+    <div class="trust-grid">
+      <div class="trust-head">
+        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Why Trust RAAPID</p>
+        <h2 id="trust-title" class="t-h1-light split-head">Advancing healthcare<br class="br-desktop"> revenue integrity, <span class="t-h1-bold">proven in practice.</span></h2>
+      </div>
+
+      <img class="trust-image" src="img-why-trust-raapid.png" alt="Glowing violet and blue data cubes moving along a glass track" width="510" height="667">
+
+      <div class="trust-stats">
+        <article class="trust-stat">
+          <p class="t-h2-bold">$3 million</p>
+          <p class="trust-desc t-body-s-regular">in additional revenue generated, with audit-ready compliance for a Multi-State Health Plan</p>
+          <a href="#" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        </article>
+        <article class="trust-stat">
+          <p class="t-h2-bold">98%+ coding accuracy</p>
+          <p class="trust-desc t-body-s-regular">21 percentage points above benchmark for a Fortune 500 Integrated Health System</p>
+          <a href="#" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- RAAPID Labs ---------- -->
+  <section class="container labs-wrap" aria-labelledby="labs-title">
+    <div class="labs rb-violet">
+      <h2 id="labs-title" class="labs-title t-h2-light split-head"><span class="t-h2-bold">Translating AI break&shy;throughs</span> into better healthcare decisions.</h2>
+      <div class="labs-side">
+        <p class="labs-text t-body-s-regular">Explore our impact center in advanced AI research, benchmark performance studies and specialized model development, in collaboration with global Healthcare AI research institutions and communities.</p>
+        <a href="#" class="rb rb-primary">
+          <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+          <span class="t-link-s-medium">Enter RAAPID Labs</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Building the next (news) ---------- -->
+  <section class="container news" aria-labelledby="news-title">
+    <h2 id="news-title" class="t-h1-light split-head">Building the <span class="t-h1-bold">next in healthcare.</span></h2>
+
+    <div class="news-grid">
+      <!-- Lead story -->
+      <article class="news-card news-card--lead" data-story="1">
+        <div class="news-body">
+          <p><span class="news-lead t-body-l-regular">RAAPID recognized among the </span><span class="t-body-l-bold">leading innovators in Healthcare AI</span></p>
+          <a href="#" class="rb rb-link news-link"><span class="t-link-s-medium">View achievement</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        </div>
+        <div class="news-media"><img class="news-img" src="img-case-study-1.png" alt="RAAPID team reviewing analytics dashboards in a meeting room" width="643" height="481"></div>
+      </article>
+
+      <!-- Two secondary stories, stacked -->
+      <div class="news-side">
+        <article class="news-card" data-story="2">
+        <div class="news-body">
+          <p><span class="news-lead t-body-s-regular">RAAPID raises Series A funding with a </span><span class="t-body-s-bold">Strategic “Industry Trifecta”</span></p>
+          <a href="#" class="rb rb-link news-link"><span class="t-link-s-medium">Read the news</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        </div>
+        <div class="news-media"><img class="news-img" src="img-case-study-3.png" alt="Colleagues discussing around a conference table with laptops" width="310" height="240"></div>
+      </article>
+        <article class="news-card" data-story="3">
+        <div class="news-body">
+          <p><span class="news-lead t-body-s-regular">RAAPID named a leader in the XYZ </span><span class="t-body-s-bold">Healthcare AI Excellence Index</span></p>
+          <a href="#" class="rb rb-link news-link"><span class="t-link-s-medium">See analyst recognition</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        </div>
+        <div class="news-media"><img class="news-img" src="img-case-study-2.png" alt="Person holding a Modern Healthcare Best in Business award" width="310" height="240"></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- Footer (navy + violet glow) ---------- -->
+<footer class="site-footer rb-navy">
+<div class="container">
+  <div class="footer-top">
+    <div class="footer-intro">
+      <a href="#" class="footer-logo" aria-label="RAAPID home"><img src="raapid-logo-white.svg" alt="RAAPID"></a>
+      <p class="footer-title t-h2-light split-head">Put clinical intelligence to work&nbsp;<span class="t-h2-bold">for your revenue integrity.</span></p>
+      <a href="#" class="rb rb-primary footer-cta">
+        <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+        <span class="t-link-s-medium">Request a demo</span>
+      </a>
+    </div>
+    <div class="footer-links">
+      <nav class="footer-col" aria-label="Health Plans">
+        <p class="footer-head t-link-s-medium">Health Plans</p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Retrospective Risk Adjustment</a></li>
+          <li><a href="#" class="t-link-xs-medium">RADV &amp; Audit Readiness</a></li>
+          <li><a href="#" class="t-link-xs-medium">Payment Integrity</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding Services</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Providers and Health Systems">
+        <p class="footer-head t-link-s-medium">Providers &amp; Health Systems</p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Prospective Risk Adjustment</a></li>
+          <li><a href="#" class="t-link-xs-medium">Clinical Documentation Improvement</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding Services</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Platform">
+        <p class="footer-head t-link-s-medium">Platform</p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">RAAPID Platform</a></li>
+          <li><a href="#" class="t-link-xs-medium">AI-as-a-Service</a></li>
+          <li><a href="#" class="t-link-xs-medium">Security &amp; Trust</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col footer-col-pages" aria-label="Company pages">
+        <ul>
+          <li><a href="#" class="t-link-s-medium">Insights</a></li>
+          <li><a href="#" class="t-link-s-medium">RAAPID Labs</a></li>
+          <li><a href="#" class="t-link-s-medium">News</a></li>
+          <li><a href="#" class="t-link-s-medium">Customer Login</a></li>
+          <li><a href="#" class="t-link-s-medium">Contact</a></li>
+          <li><a href="#" class="t-link-s-medium">Offices</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="About">
+        <p class="footer-head t-link-s-medium">About</p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Our Story</a></li>
+          <li><a href="#" class="t-link-xs-medium">Leadership</a></li>
+          <li><a href="#" class="t-link-xs-medium">Our Partners</a></li>
+          <li><a href="#" class="t-link-xs-medium">Careers</a></li>
+          <li><a href="#" class="t-link-xs-medium">Request a demo</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-contact">
+        <p class="footer-head t-link-s-medium">Contact Us</p>
+        <ul>
+          <li><a href="tel:+15026653104" class="t-link-xs-medium">(US): (502) 665-3104</a></li>
+          <li><a href="mailto:info@raapidinc.com" class="t-link-xs-medium">info@raapidinc.com</a></li>
+          <li><a href="mailto:careers@raapidinc.com" class="t-link-xs-medium">careers@raapidinc.com</a></li>
+        </ul>
+        <ul class="social-list" aria-label="RAAPID on social media">
+          <li><a href="#" class="social-btn" aria-label="RAAPID on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.96 1.96 0 1 0 5.25 6.92 1.96 1.96 0 0 0 5.25 3zM20.44 13.4c0-3.1-1.66-4.54-3.87-4.54-1.79 0-2.59.98-3.03 1.67V8.5h-3.38c.04.95 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.49-6.6z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.64A20.8 20.8 0 0 0 14.25 4.5c-2.25 0-3.79 1.37-3.79 3.89v2.17H7.93v2.94h2.53V21h3.04z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 8.2a2.5 2.5 0 0 0-1.76-1.77C17.88 6 12 6 12 6s-5.88 0-7.44.43A2.5 2.5 0 0 0 2.8 8.2 26 26 0 0 0 2.4 12a26 26 0 0 0 .4 3.8 2.5 2.5 0 0 0 1.76 1.77C6.12 18 12 18 12 18s5.88 0 7.44-.43a2.5 2.5 0 0 0 1.76-1.77 26 26 0 0 0 .4-3.8 26 26 0 0 0-.4-3.8zM10.1 14.6V9.4l4.6 2.6-4.6 2.6z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.2 4h2.9l-6.34 7.25L21.2 20h-5.84l-4.57-5.98L5.56 20H2.65l6.78-7.75L2.3 4h5.99l4.13 5.46L17.2 4zm-1.02 14.26h1.6L7.4 5.66H5.68l10.5 12.6z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="t-body-xs-regular">© 2026 RAAPID. All rights reserved.</p>
+    <p class="footer-legal"><a href="#" class="t-link-xs-medium">Privacy Policy</a><a href="#" class="t-link-xs-medium">Terms of Service</a></p>
+  </div>
+</div>
+</footer>
+
+<script>
+/* Primary menu: click (all devices) or hover (mouse) opens one panel at a time; Esc / outside click closes */
+(function () {
+  const triggers = [...document.querySelectorAll('.nav-trigger[aria-controls]')];
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  let closeTimer;
+
+  function setOpen(btn, open) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+  function closeAll(except) {
+    triggers.forEach(t => { if (t !== except) setOpen(t, false); });
+  }
+
+  triggers.forEach(btn => {
+    const item = btn.closest('.nav-item');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      closeAll(btn); setOpen(btn, open);
+    });
+    item.addEventListener('mouseenter', () => {
+      if (!canHover.matches) return;
+      clearTimeout(closeTimer); closeAll(btn); setOpen(btn, true);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!canHover.matches) return;
+      closeTimer = setTimeout(() => setOpen(btn, false), 180);
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = triggers.find(t => t.getAttribute('aria-expanded') === 'true');
+    if (open) { setOpen(open, false); open.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item')) closeAll();
+  });
+})();
+/* Menu: hide on scroll down, reveal (with glass) on scroll up */
+(function () {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const DELTA = 8;                        // ignore tiny scroll jitters
+  let lastY = window.scrollY, ticking = false;
+  const closeMenus = () => document.querySelectorAll('.nav-trigger[aria-expanded="true"]').forEach(t => t.click());
+  const update = () => {
+    const y = Math.max(window.scrollY, 0);
+    const h = header.offsetHeight;
+    const atTop = y <= h;
+    if (atTop) {
+      header.classList.remove('is-hidden', 'is-glass');                 // normal state at the top
+    } else if (y > lastY + DELTA) {
+      if (!header.classList.contains('is-hidden')) { closeMenus(); header.classList.add('is-hidden'); }   // scrolling down
+    } else if (y < lastY - DELTA) {
+      header.classList.remove('is-hidden'); header.classList.add('is-glass');                          // scrolling up
+    }
+    if (Math.abs(y - lastY) > DELTA || atTop) lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));   // keyboard users can always reach it
+  update();
+})();
+
+/* Case studies: image + text act as one card. Hover either part -> image zooms, CTA shows its hover state.
+   Clicking the image or the text follows the story's link. */
+(function () {
+  const parts = [...document.querySelectorAll('.news-grid [data-story]')];
+  const byStory = id => parts.filter(p => p.dataset.story === id);
+  const linkOf = id => byStory(id).map(p => p.querySelector('.news-link')).find(Boolean);
+  const set = (id, on) => {
+    byStory(id).forEach(p => p.classList.toggle('is-hover', on));
+    const link = linkOf(id); if (link) link.classList.toggle('is-hover', on);
+  };
+  parts.forEach(p => {
+    const id = p.dataset.story;
+    p.addEventListener('mouseenter', () => set(id, true));
+    p.addEventListener('mouseleave', () => set(id, false));
+    p.addEventListener('click', e => { if (!e.target.closest('a')) linkOf(id)?.click(); });
+  });
+  document.querySelectorAll('.news-link').forEach(link => {
+    const id = link.closest('[data-story]').dataset.story;
+    link.addEventListener('focus', () => set(id, true));
+    link.addEventListener('blur', () => set(id, false));
+  });
+})();
+
+/* Stats: slot-machine digit roll, triggered once when the stats row is on screen */
+(function () {
+  const stats = document.querySelector('.stats');
+  if (!stats) return;
+  const LEAD = [0, 1, 2, 3];                         // every digit rolls 0, 1, 2, 3, then lands on its value
+  stats.querySelectorAll('.stat-value').forEach(el => {
+    const text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
+    let col = 0;
+    el.innerHTML = [...text].map(ch => {
+      const delay = `--roll-delay:${(col++ * 0.12).toFixed(2)}s`;
+      if (!/[0-9]/.test(ch)) return `<span class="roll-suffix" style="--roll-delay:${(col * 0.12 + 0.6).toFixed(2)}s" aria-hidden="true">${ch}</span>`;
+      const d = +ch, cells = [];
+      LEAD.concat(d).forEach(n => cells.push(`<span>${n}</span>`));
+      return `<span class="roll" aria-hidden="true"><span class="roll-ghost">${ch}</span>` +
+             `<span class="roll-strip" style="${delay};--roll-to:-${LEAD.length}em">${cells.join('')}</span></span>`;
+    }).join('');
+  });
+  const start = () => stats.classList.add('is-rolled');
+  if (!('IntersectionObserver' in window)) return start();
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { start(); io.disconnect(); }
+  }, { threshold: 0.35 });
+  io.observe(stats);
+})();
+
+/* Hero banner: once all four platform layers have loaded, wait a beat, then bring them in one after another */
+(function () {
+  const wrap = document.querySelector('.hero-layers');
+  if (!wrap) return;
+  const imgs = [...wrap.querySelectorAll('img')];
+  const go = () => setTimeout(() => wrap.classList.add('is-in'), 400);
+  Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())).then(go);
+  setTimeout(() => wrap.classList.add('is-in'), 3000);   /* safety net: never leave the banner hidden */
+})();
+
+/* Headings: split into the lines as they wrap, then reveal line by line (rise 20px + fade, soft spring).
+   Timing follows Figma's "each line" model: 1200ms total, each line = 1200 / (1 + 0.2·(n−1)), staggered by 20% of that.
+   The hero plays on load; every other heading plays the first time it scrolls into view. */
+(function () {
+  const heads = [...document.querySelectorAll('.split-head')];
+  if (!heads.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { heads.forEach(h => h.classList.add('is-split')); return; }
+
+  const TOTAL = 1200;
+  function play(h) {
+    const original = h.innerHTML;
+    // 1. flatten into word spans, keeping each word's style class, real spaces, and visible line breaks
+    const frag = document.createDocumentFragment();
+    const addText = (text, cls) => text.split(/([ \t\n]+)/).forEach(part => {
+      if (!part) return;
+      if (/^[ \t\n]+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+      const w = document.createElement('span'); w.className = ('w ' + cls).trim(); w.textContent = part; frag.appendChild(w);
+    });
+    h.childNodes.forEach(n => {
+      if (n.nodeType === 3) return addText(n.textContent, '');
+      if (n.nodeType !== 1) return;
+      const disp = getComputedStyle(n).display;
+      if (n.tagName === 'BR') { if (disp !== 'none') frag.appendChild(document.createElement('br')); return; }
+      if (disp === 'block') frag.appendChild(document.createElement('br'));          // e.g. a bold phrase set on its own line
+      addText(n.textContent, n.className);
+    });
+    h.textContent = ''; h.appendChild(frag);
+    // 2. group nodes by the line they landed on (spaces travel with their words, so "trust" + "." stay joined)
+    const lines = []; let top = null;
+    [...h.childNodes].forEach(node => {
+      if (node.nodeName === 'BR') return;                                   // line blocks replace the breaks
+      if (node.nodeType === 1 && node.offsetTop !== top) {
+        const prev = lines[lines.length - 1];
+        if (prev && prev.length && prev[prev.length - 1].nodeType === 3) prev.pop();   // drop the space at the line end
+        lines.push([]); top = node.offsetTop;
+      }
+      if (lines.length) lines[lines.length - 1].push(node);
+    });
+    // 3. rebuild as line blocks with Figma timing
+    const n = lines.length, dur = TOTAL / (1 + 0.2 * (n - 1)), step = dur * 0.2;
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h.textContent = '';
+    lines.forEach((ws, i) => {
+      const ln = document.createElement('span'); ln.className = 'ln';
+      const inner = document.createElement('span'); inner.className = 'ln-in';
+      inner.style.setProperty('--ln-dur', dur.toFixed(0) + 'ms');
+      inner.style.setProperty('--ln-delay', (i * step).toFixed(0) + 'ms');
+      ws.forEach(node => inner.appendChild(node));
+      ln.appendChild(inner); h.appendChild(ln);
+    });
+    h.classList.add('is-split');
+    // 4. hand back the original markup so the heading re-wraps normally on resize
+    setTimeout(() => { h.innerHTML = original; h.removeAttribute('aria-label'); }, TOTAL + 200);
+  }
+
+  const hero = document.querySelector('.hero .split-head');
+  if (hero) play(hero);
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); play(e.target); }
+  }), { threshold: 0.4 });
+  heads.filter(h => h !== hero).forEach(h => io.observe(h));
+})();
+
+/* Body text: every text block in the page sections rises and fades in as one block when it scrolls into view.
+   Blocks visible together start together. Classes are removed afterwards so hover styles work as before. */
+(function () {
+  const main = document.querySelector('main');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const SKIP = '.rb, section[aria-label="RAAPID by the numbers"], .ticker-wrap, .ig, .serve-reveal, .split-head';
+  const all = [...main.querySelectorAll('p, h3, h4, li, blockquote, figcaption')]
+    .filter(el => !el.closest(SKIP) && el.textContent.trim());
+  const blocks = all.filter(el => !all.some(o => o !== el && el.contains(o)));   // innermost text blocks only
+  const done = el => el.addEventListener('animationend', () => el.classList.remove('rv', 'is-in'), { once: true });
+  const show = el => { el.classList.add('is-in'); done(el); };
+  const hero = main.querySelector('.hero');
+  blocks.forEach(el => el.classList.add('rv'));
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+  }), { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach(el => (hero && hero.contains(el)) ? show(el) : io.observe(el));
+})();
+
+/* Platform infographic: layers drop into place, top first, when the diagram scrolls into view */
+(function () {
+  const ig = document.querySelector('.ig');
+  if (!ig || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ig.classList.add('ig-anim');
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) {
+      ig.classList.add('is-in'); io.disconnect();
+      setTimeout(() => ig.classList.add('ig-done'), 2200);    /* entrance finished: hover transitions take over */
+    }
+  }, { threshold: 0.3 });
+  io.observe(ig);
+})();
+
+/* Platform infographic: hovering a layer (or its list item) opens that item's description */
+(function () {
+  const ig = document.querySelector('.ig');
+  if (!ig) return;
+  if (!ig.classList.contains('ig-anim')) ig.classList.add('ig-done');
+  let current = null;
+  const set = key => {
+    if (key === current) return;
+    current = key;
+    ig.querySelectorAll('[data-key].is-active').forEach(el => el.classList.remove('is-active'));
+    if (key) ig.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.classList.add('is-active'));
+  };
+  ig.addEventListener('pointerover', e => {
+    const el = e.target.closest('.ig-face, .ig-hit, .ig-plabel, .ig-col li, .ig-fgrid > div');
+    set(el ? el.closest('[data-key]').dataset.key : null);
+  });
+  ig.addEventListener('pointerleave', () => set(null));
+})();
+
+/* Who RAAPID Serves: tap / click a card to reveal its details (hover and keyboard focus also reveal) */
+document.querySelectorAll('.serve-card').forEach(card => {
+  card.addEventListener('click', e => { if (!e.target.closest('a')) card.classList.toggle('open'); });
+});
+</script>
+
+</body>
+</html>
