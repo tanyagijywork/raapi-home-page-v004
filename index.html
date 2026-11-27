@@ -370,9 +370,20 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .logo-track li { flex: none; }
 .logo-track img { display: block; height: var(--h); width: auto; max-width: none; }
 @keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+/* Version 2 (.clients--mono): logos smaller (78% of version 1) in greyscale; the strip pauses on hover and the hovered logo regains its colour */
+.clients--mono .logo-marquee { --logo-gap: 80px; }
+.clients--mono .logo-track { animation-duration: 40s; }
+.clients--mono .logo-track img {
+  height: calc(var(--h) * .78);   /* 40% smaller, then +30% */
+  filter: grayscale(1); opacity: .7;
+  transition: filter .35s ease, opacity .35s ease;
+}
+.clients--mono .logo-track li:hover img { filter: none; opacity: 1; }
 @media (max-width: 640px) {
   .logo-marquee { --logo-gap: 56px; }
   .logo-track img { height: calc(var(--h) * .72); }
+  .clients--mono .logo-marquee { --logo-gap: 48px; }
+  .clients--mono .logo-track img { height: calc(var(--h) * .78 * .72); }
 }
 @media (prefers-reduced-motion: reduce) {      /* no movement: one centred, wrapping row */
   .logo-marquee { -webkit-mask-image: none; mask-image: none; justify-content: center; }
@@ -1115,8 +1126,8 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
     </div>
   </section>
 
-  <!-- ---------- Client logo strip ---------- -->
-  <section class="container clients" aria-labelledby="clients-title">
+  <!-- ---------- Logo strip: greyscale, colour on hover ---------- -->
+  <section class="container clients clients--mono" aria-labelledby="clients-title">
     <div class="clients-head">
       <h2 id="clients-title" class="clients-title t-h3-light split-head">Trusted by Leading Healthcare Organizations</h2>
     </div>
@@ -1129,6 +1140,15 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
           <li><img src="logo-horizon.png" alt="Horizon Blue Cross Blue Shield of New Jersey" width="204" height="44" style="--h:44px" decoding="async"></li>
           <li><img src="logo-arkansas-bcbs.png" alt="Arkansas Blue Cross Blue Shield" width="155" height="57" style="--h:57px" decoding="async"></li>
           <li><img src="logo-bcbs-rhode-island.png" alt="Blue Cross Blue Shield of Rhode Island" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
+      <ul class="logo-track" aria-hidden="true">
+          <li><img src="logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="logo-upmc.png" alt="" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="logo-louisiana-blue.png" alt="" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="logo-bcbs-michigan.png" alt="" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
       </ul>
       <ul class="logo-track" aria-hidden="true">
           <li><img src="logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
