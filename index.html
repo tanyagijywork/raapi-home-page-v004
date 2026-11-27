@@ -211,7 +211,7 @@ h1, p { margin: 0; }
 .mega-link { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; color: var(--ink); }
 .primary-nav .mega a { white-space: normal; }
 .mega-link > span:not(.mega-icon) { flex: 1; min-width: 0; }
-.mega-icon { display: block; flex: none; width: 44px; height: 44px; object-fit: contain; }   /* Figma: Menu-Icons-1606 */
+.mega-icon { display: block; flex: none; width: 44px; height: 44px; object-fit: contain; }   /* icons-893745 (72px PNGs, sharp at 44px) */
 .mega-link-title { display: inline-flex; align-items: center; gap: 8px; }
 .mega-link-title img, .mega-link-row > img:not(.mega-icon) { width: 13px; height: auto; flex: none; transition: transform .15s ease; }
 .mega-link:hover .mega-link-title img, .mega-link-row:hover > img { transform: translateX(4px); }
@@ -547,7 +547,6 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 }
 
 /* ---------- Who RAAPID Serves: band heading · two audience columns · partners strip ---------- */
-:root { --sv-band-img: url("img-serves-banner-opt-1-rings-lime.webp"); --sv-band-bg: #655ee1; }   /* option 1 heading band: purple rings + lime glass band on the right; fill matches the banner's flat violet */
 .serves > * { max-width: 1090px; margin-left: auto; margin-right: auto; }   /* same width as the infographic above */
 .sv-band {
   padding: var(--space-group) 48px; color: #ffffff; margin-top: 0;
@@ -777,7 +776,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .site-footer::before {
   content: ""; position: absolute; top: 0; right: 0; z-index: -1; pointer-events: none;
   width: var(--art-w); aspect-ratio: 1659 / 948;
-  background: url("img-footer-v002.png") right top / 100% auto no-repeat;
+  background: url("img-footer-tubes.webp") right top / 100% auto no-repeat;   /* glass tubes converging (Periwinkle Glass Tubes Converging in Purple) */
   -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
   -webkit-mask-composite: source-in;
           mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
@@ -959,20 +958,20 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Risk Adjustment</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-risk-adjustment.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Retrospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Find missed and unsupported conditions across member charts.</span></span></a></li>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-radv-audit.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RADV &amp; Audit Readiness <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Support submitted diagnoses with traceable clinical evidence and prepare for audit.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-health-plan-Risk-Adjustment.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Retrospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Find missed and unsupported conditions across member charts.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon--health-plan-RADV-Audit-Readiness.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RADV &amp; Audit Readiness <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Support submitted diagnoses with traceable clinical evidence and prepare for audit.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Pre-Payment Validation</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-payment-integrity.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Payment Integrity <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Validate claims against clinical evidence before payment.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon--health-plan-Payment-Integrity.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Payment Integrity <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Validate claims against clinical evidence before payment.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Coding Services</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="hp-coding-services.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting risk adjustment workflows.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon--health-plan-Coding-Services.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting risk adjustment workflows.</span></span></a></li>
               </ul>
             </div>
           </div>
@@ -989,20 +988,20 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Risk Adjustment</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-risk-adjustment.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Prospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Surface clinically supported conditions before and around the patient encounter.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-providers-health-systems-Risk-Adjustment.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Prospective Risk Adjustment <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Surface clinically supported conditions before and around the patient encounter.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Mid Revenue Cycle</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-cdi.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Clinical Documentation Improvement <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Identify and resolve documentation gaps while the patient is still in care.</span></span></a></li>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-medical-coding.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">AI-assisted coding your coders can review and verify.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-providers-health-systems-Clinical-Documentation-Improvement.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Clinical Documentation Improvement <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Identify and resolve documentation gaps while the patient is still in care.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-providers-health-systems-medical-coding.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">AI-assisted coding your coders can review and verify.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Coding Services</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pr-coding-services.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting mid-revenue-cycle coding workflows.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-providers-health-systems-Coding-Services.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting mid-revenue-cycle coding workflows.</span></span></a></li>
               </ul>
             </div>
           </div>
@@ -1019,19 +1018,19 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Platform</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-raapid-platform.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RAAPID Platform <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">The AI-native decision engine powered by Neuro-Symbolic AI.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-platform-Raapid-AIDE.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RAAPID Platform <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">The AI-native decision engine powered by Neuro-Symbolic AI.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Build on RAAPID</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-build-on-raapid.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">AI-as-a-Service <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Embed RAAPID’s clinical intelligence into your own workflows and solutions.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-platform-Build-on-RAAPID.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">AI-as-a-Service <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Embed RAAPID’s clinical intelligence into your own workflows and solutions.</span></span></a></li>
               </ul>
             </div>
             <div class="mega-group">
               <p class="mega-label t-eyebrow">Secure on RAAPID</p>
               <ul>
-                <li><a href="#" class="mega-link"><img class="mega-icon" src="pl-security-trust.svg" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Security &amp; Trust <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">State-of-the-art security measures for patient data protection &amp; confidentiality</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="icon-platform-security-and-trust.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Security &amp; Trust <img src="arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">State-of-the-art security measures for patient data protection &amp; confidentiality</span></span></a></li>
               </ul>
             </div>
           </div>
@@ -1051,11 +1050,11 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
             </div>
             <div class="mega-group mega-about-list">
               <ul>
-                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-our-story.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Story</span><img src="arrow-right.svg" alt=""></a></li>
-                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-leadership.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Leadership</span><img src="arrow-right.svg" alt=""></a></li>
-                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-partners.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Partners</span><img src="arrow-right.svg" alt=""></a></li>
-                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-careers.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Careers</span><img src="arrow-right.svg" alt=""></a></li>
-                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="ab-request-demo.svg" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Request a demo</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="icon-about-us-Our-Story.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Story</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="icon-about-us-Leadership.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Leadership</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="icon-about-us-Our-Partners-and-Sponsors.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Partners</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="icon-about-us-Careers.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Careers</span><img src="arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="icon-about-us-Schedule-a-demo.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Request a demo</span><img src="arrow-right.svg" alt=""></a></li>
               </ul>
             </div>
           </div>
@@ -1275,45 +1274,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
     </div>
   </section>
 
-  <!-- ---------- Who RAAPID Serves · option 1 variation (purple rings + lime glass band banner) ---------- -->
-  <section class="container serves serves--lime" aria-labelledby="serves-title-c">
-    <div class="sv-band">
-      <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Who RAAPID Serves</p>
-      <h2 id="serves-title-c" class="serves-title t-h1-light split-head">Solve for your healthcare<br class="br-desktop"> priorities, <span class="t-h1-bold">we tailor to them.</span></h2>
-    </div>
-
-    <div class="sv-cols">
-      <article class="sv-col" aria-labelledby="aud-plans-c">
-        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Health Plans</p>
-        <h3 id="aud-plans-c" class="t-h3-semibold">Capture risk accurately. Protect appropriate reimbursement.</h3>
-        <ul class="sv-list">
-          <li><a href="#" class="t-link-s-regular"><span>Retrospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>RADV &amp; Audit Readiness</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>Payment Integrity</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-        </ul>
-        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Health Plans</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
-      </article>
-      <article class="sv-col" aria-labelledby="aud-providers-c">
-        <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Providers &amp; Health Systems</p>
-        <h3 id="aud-providers-c" class="t-h3-semibold">Strengthen documentation. Support accurate reimbursement.</h3>
-        <ul class="sv-list">
-          <li><a href="#" class="t-link-s-regular"><span>Prospective Risk Adjustment</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>Clinical Documentation Improvement</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>Medical Coding (Inpatient &amp; Outpatient)</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-          <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
-        </ul>
-        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Providers &amp; Health Systems</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
-      </article>
-    </div>
-
-    <div class="sv-partners">
-      <p class="t-body-l-bold">For healthcare technology partners:</p>
-      <p class="t-body-l-light">Embed RAAPID clinical intelligence into your solutions through APIs and <a href="#" class="sv-partners-link t-body-l-bold">AI-as-a-Service</a>.</p>
-    </div>
-  </section>
-
-  <!-- OPTION C: Who RAAPID Serves with eyebrow + heading inside each buyer image (image extended in its own grey) -->
+  <!-- ---------- Who RAAPID Serves (eyebrow + heading inside each buyer image) ---------- -->
   <section class="container serves serves--thumbs serves--inset serves--short" aria-labelledby="serves-title-d">
     <div class="sv-head">
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Who RAAPID Serves</p>
