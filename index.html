@@ -266,13 +266,12 @@ main > section.container:first-child {            /* menu → eyebrow: 40% less 
 .tagline { margin-top: var(--space-group); }
 .lede { margin-top: var(--space-close); max-width: 760px; color: var(--ink-2); }
 .hero .rb { margin-top: var(--space-group); }
-.hero-visual { display: block; width: 100%; height: auto; aspect-ratio: 2304 / 1856; max-width: 640px; justify-self: end; border-radius: 0; }   /* img-banner-478: diagonal flow, near-white ground */
+.hero-visual { display: block; width: 100%; height: auto; aspect-ratio: 2304 / 1856; max-width: 640px; justify-self: end; border-radius: 0; }   /* img-banner-839482: clinical data → evidence-backed intelligence → revenue integrity */
 .hero-visual {                                   /* soften the left edge, where the platform shadow met the image border */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%);
           mask-image: linear-gradient(90deg, transparent 0, #000 10%);
 }
-/* Banner built from 4 layers (one per platform, cut along the empty space between them).
-   Stacked with multiply over white they reproduce the original image exactly; on load they rise in one by one. */
+/* Banner image (multiply keeps its white ground invisible on the page); it rises in once it has loaded */
 .hero-layers { position: relative; }
 .hero-layers img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; mix-blend-mode: multiply; }
 .js .hero-layers img { opacity: 0; translate: 0 16px; }
@@ -282,8 +281,20 @@ main > section.container:first-child {            /* menu → eyebrow: 40% less 
 .hero-layers.is-in img:nth-child(4) { animation-delay: 1050ms; }
 @keyframes layer-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .js .hero-layers img { opacity: 1; translate: none; } .hero-layers.is-in img { animation: none; } }
-@media (min-width: 1101px) {                     /* two-column hero: banner 8% larger (1.2 then −10%), growing from its right edge */
+@media (min-width: 1101px) and (max-width: 1339px) {   /* smaller laptops: banner stays in its column, 8% larger, growing from its right edge */
   .hero-visual { transform: scale(1.08); transform-origin: right center; }
+}
+@media (min-width: 1340px) {                     /* wide hero: the banner is lifted out of the grid, sized up and anchored to the right edge;
+                                                    its artwork starts just past the headline and runs from above the eyebrow to the CTA */
+  main > section:first-child { overflow-x: clip; }   /* the banner may run past the right edge; never scroll sideways */
+  .hero { position: relative; }
+  .hero-copy { position: relative; z-index: 1; }
+  .hero .lede { max-width: 520px; }                 /* paragraph ends before the artwork's first platform */
+  .hero-visual {
+    position: absolute; z-index: 0; right: -4.5%; top: 50%;
+    width: 64%; max-width: none; transform: translateY(-53%);
+    -webkit-mask-image: none; mask-image: none;     /* the artwork already sits inside white space on every side */
+  }
 }
 
 /* ---------- Stats ---------- */
@@ -1099,11 +1110,8 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
         </a>
       </div>
 
-      <div class="hero-visual hero-layers" role="img" aria-label="Clinical records flowing through RAAPID's AI layers into validated, compliant outcomes and revenue growth">
-        <img src="img-banner-478-p1.webp" alt="" width="1400" height="1128">
-        <img src="img-banner-478-p2.webp" alt="" width="1400" height="1128">
-        <img src="img-banner-478-p3.webp" alt="" width="1400" height="1128">
-        <img src="img-banner-478-p4.webp" alt="" width="1400" height="1128">
+      <div class="hero-visual hero-layers" role="img" aria-label="Complex clinical data flowing through RAAPID's evidence-backed intelligence into healthcare revenue integrity">
+        <img src="img-banner-839482.webp" alt="" width="1401" height="1130">
       </div>
     </div>
   </section>
@@ -1614,7 +1622,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   io.observe(stats);
 })();
 
-/* Hero banner: once all four platform layers have loaded, wait a beat, then bring them in one after another */
+/* Hero banner: once the image has loaded, wait a beat, then bring it in */
 (function () {
   const wrap = document.querySelector('.hero-layers');
   if (!wrap) return;
