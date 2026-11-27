@@ -266,7 +266,7 @@ main > section.container:first-child {            /* menu → eyebrow: 40% less 
 .tagline { margin-top: var(--space-group); }
 .lede { margin-top: var(--space-close); max-width: 760px; color: var(--ink-2); }
 .hero .rb { margin-top: var(--space-group); }
-.hero-visual { display: block; width: 100%; height: auto; aspect-ratio: 2304 / 1856; max-width: 640px; justify-self: end; border-radius: 0; }   /* img-banner-839482: clinical data → evidence-backed intelligence → revenue integrity */
+.hero-visual { display: block; width: 100%; height: auto; aspect-ratio: 1401 / 1046; max-width: 640px; justify-self: end; border-radius: 0; }   /* img-banner-8394834: clinical data → evidence-backed intelligence → revenue integrity */
 .hero-visual {                                   /* soften the left edge, where the platform shadow met the image border */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%);
           mask-image: linear-gradient(90deg, transparent 0, #000 10%);
@@ -291,8 +291,8 @@ main > section.container:first-child {            /* menu → eyebrow: 40% less 
   .hero-copy { position: relative; z-index: 1; }
   .hero .lede { max-width: 520px; }                 /* paragraph ends before the artwork's first platform */
   .hero-visual {
-    position: absolute; z-index: 0; right: -4.5%; top: 50%;
-    width: 64%; max-width: none; transform: translateY(-53%);
+    position: absolute; z-index: 0; right: calc(-4.5% - 32px); top: 50%;   /* nudged right so the first platform keeps a clear gap from the paragraph */
+    width: 65%; max-width: none; transform: translateY(-55.8%) scale(1.1); transform-origin: right top;   /* 10% larger, growing towards the bottom left; its lowest label ends level with the CTA */
     -webkit-mask-image: none; mask-image: none;     /* the artwork already sits inside white space on every side */
   }
 }
@@ -1131,7 +1131,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
       </div>
 
       <div class="hero-visual hero-layers" role="img" aria-label="Complex clinical data flowing through RAAPID's evidence-backed intelligence into healthcare revenue integrity">
-        <img src="img-banner-839482.webp" alt="" width="1401" height="1130">
+        <img src="img-banner-8394834.webp" alt="" width="1401" height="1046">
       </div>
     </div>
   </section>
