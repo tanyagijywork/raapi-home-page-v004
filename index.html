@@ -245,7 +245,7 @@ main > section.container:first-child {            /* menu → eyebrow: 40% less 
 .eyebrow { display: flex; align-items: center; gap: 28px; color: var(--ink-3); margin-bottom: var(--space-item); }
 .eyebrow .icon-pentagon { display: block; width: 10px; height: auto; flex: none; }
 .hero h1 { max-width: 760px; }
-.hero h1 .t-h1-bold { display: block; }
+/* three lines on desktop: "Clinical intelligence / that drives your / financial outcomes." */
 
 /* Headings: text animation (Figma: In · each Line · Position from bottom 20px + Opacity · spring) — softened to bounce 0.1, 1200ms */
 :root {
@@ -433,8 +433,6 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .platform-head .eyebrow { justify-content: center; }
 .platform-head h2 { margin: 0; }
 .platform-lede { max-width: 920px; margin: var(--space-item) auto 0; color: var(--ink); }
-.ig-hint { margin: var(--space-item) 0 0; color: var(--ink-3); }   /* hover prompt for the diagram, right under the intro */
-@media (max-width: 1189px), (hover: none) { .ig-hint { display: none; } }   /* no hover on touch / stacked layout */
 
 /* ---------- Platform infographic (Figma: infographic-101) ----------
    Diagram text uses the diagram's own styles from Figma (not the page tokens).
@@ -461,6 +459,28 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .ig-list { list-style: none; margin: 27px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
 .ig-list li { display: flex; flex-direction: column; gap: 5px; padding-bottom: 10px; border-bottom: 1px solid var(--ig-rule); }
 .ig-list li:last-child { border-bottom: 0; }
+/* small pulsing hotspot at the right end of each workflow / intelligence item, level with its title */
+.ig-list li { position: relative; padding-right: 20px; }
+.ig-list li::after {                              /* the dot */
+  content: ""; position: absolute; right: 2px; top: 6px; width: 7px; height: 7px; border-radius: 50%;
+  background: #5e58e0;
+}
+.ig-list li::before {                             /* the pulse: a RAAPID violet outline growing out from the dot, solid at first, gone at its edge */
+  content: ""; position: absolute; right: 5.5px; top: 9.5px; translate: 50% -50%;   /* centred on the dot */
+  width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid #5e58e0; opacity: 0; pointer-events: none;
+  animation: ig-ping-4 4s cubic-bezier(.2, .6, .35, 1) infinite;
+}
+/* one topic after the other: each ring takes 1s, the next topic starts as it ends; the list repeats once every topic has pinged */
+.ig-workflows .ig-list li::before { animation-name: ig-ping-4; animation-duration: 4s; }   /* 4 topics → 4s round */
+.ig-intel .ig-list li::before     { animation-name: ig-ping-3; animation-duration: 3s; }   /* 3 topics → 3s round */
+.ig-list li:nth-child(2)::before { animation-delay: 1s; }
+.ig-list li:nth-child(3)::before { animation-delay: 2s; }
+.ig-list li:nth-child(4)::before { animation-delay: 3s; }
+@keyframes ig-ping-4 { 0% { width: 7px; height: 7px; opacity: 1; } 25%, 100% { width: 24px; height: 24px; opacity: 0; } }
+@keyframes ig-ping-3 { 0% { width: 7px; height: 7px; opacity: 1; } 33.33%, 100% { width: 24px; height: 24px; opacity: 0; } }
+.ig-list li.is-active::before { animation: none; width: 15px; height: 15px; opacity: 1; }   /* steady outline while its layer is open */
+@media (prefers-reduced-motion: reduce) { .ig-list li::before { animation: none; opacity: 0; } }
 .ig-workflows .ig-list li { width: 217px; }
 .ig-t { font: 700 20px/20px var(--raapid-font); color: var(--ig-head); }
 .ig-s { font: 400 16px/20px var(--raapid-font); color: var(--ig-ink-2); }
@@ -1098,11 +1118,11 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
       <div class="hero-copy">
         <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Clinical AI for Healthcare Revenue Integrity</p>
 
-        <h1 class="t-h1-light split-head">Clinical Intelligence that <span class="t-h1-bold">drives your financial outcomes.</span></h1>
+        <h1 class="t-h1-light split-head">Clinical intelligence<br class="br-desktop"> that <span class="t-h1-bold">drives your<br class="br-desktop"> financial outcomes.</span></h1>
 
         <p class="tagline t-body-m-bold">Measured. Guaranteed. Defensible.</p>
 
-        <p class="lede t-body-s-regular">RAAPID transforms complex clinical data into accurate, evidence-backed decisions across risk adjustment, coding and payment, helping capture the revenue you’re entitled to while maintaining coding accuracy and compliance.</p>
+        <p class="lede t-body-s-regular">RAAPID transforms complex clinical data into accurate,<br class="br-desktop"> evidence-backed decisions across risk adjustment,<br class="br-desktop"> coding and payment, helping capture the revenue<br class="br-desktop"> you’re entitled to while maintaining coding accuracy<br class="br-desktop"> and compliance.</p>
 
         <a href="#" class="rb rb-primary">
           <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
@@ -1174,7 +1194,7 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   <section class="container difference" aria-labelledby="difference-title">
     <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">The RAAPID Difference</p>
 
-    <h2 id="difference-title" class="difference-title t-h1-light split-head">AI you can <span class="t-h1-bold">trust</span>. Outcomes<br class="br-desktop"> you can <span class="t-h1-bold">account for</span>.</h2>
+    <h2 id="difference-title" class="difference-title t-h1-light split-head">AI you can <span class="t-h1-bold">trust</span>.<br class="br-desktop"> Outcomes you can <span class="t-h1-bold">account for</span>.</h2>
 
     <div class="pillars">
       <article class="pillar">
@@ -1238,7 +1258,6 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">How RAAPID Delivers</p>
       <h2 id="platform-title" class="t-h1-light split-head"><span class="t-h1-bold">One intelligence platform,</span><br> purpose-built for multiple workflows.</h2>
       <p class="platform-lede t-body-s-regular">RAAPID’s AI-native decision intelligence platform brings together healthcare workflows, clinical evidence, and enterprise capabilities your organization needs.</p>
-      <p class="ig-hint t-eyebrow" aria-hidden="true">Hover any layer to explore</p>
     </header>
 
     <div class="ig ig--row" role="group" aria-label="RAAPID platform: workflows on top of the intelligence layers, built on an enterprise foundation">
